@@ -1,0 +1,16 @@
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/server
+
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > graceful restart with RDB persistence > preserves active opaque sessions and their revocation state across a graceful restart 6263ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > graceful restart with RDB persistence > preserves PASETO sessions and revocation denylist entries across a graceful restart 6112ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > temporary Redis unavailability and recovery > opaque engine fails closed during outage and recovers when Redis returns 8508ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > temporary Redis unavailability and recovery > PASETO engine fails closed during outage when onStoreError is closed 6785ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > complete data loss (Redis restarted without persistence data) > opaque: all sessions fail closed — the store IS the token, and without it nothing verifies 3686ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > complete data loss (Redis restarted without persistence data) > PASETO: previously revoked tokens become usable again — a documented, unresolved limitation 3652ms
+ ✓ src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > snapshot rollback > restoring an older RDB snapshot discards revocations that occurred after it, resurrecting PASETO tokens 8152ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:48:53
+   Duration  45.14s (tests 97%, import 3%, transform 1%)
+

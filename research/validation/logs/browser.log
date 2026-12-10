@@ -1,0 +1,18 @@
+=== chromium browser-key-store ===
+PASS chromium 156.0.8078.4: concurrent pages converge; reload retains non-extractable key
+exit=0
+=== chromium browser-session-sync ===
+PASS chromium 156.0.8078.4: peer logout, stale refresh/sign-in, shared key retention
+exit=0
+=== firefox browser-key-store ===
+PASS firefox 157.0: concurrent pages converge; reload retains non-extractable key
+exit=0
+=== firefox browser-session-sync ===
+PASS firefox 157.0: peer logout, stale refresh/sign-in, shared key retention
+exit=0
+=== webkit browser-key-store ===
+PASS webkit 27.2: concurrent pages converge; reload retains non-extractable key
+exit=0
+=== webkit browser-session-sync ===
+PASS webkit 27.2: peer logout, stale refresh/sign-in, shared key retention
+exit=0

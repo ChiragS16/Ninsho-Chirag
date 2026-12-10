@@ -1,0 +1,14 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Degree Yash/Ninsho/ninsho/demo/viva-showcase[39m
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:19:46.146Z","userId":"usr_alice_secureshop","sessionId":"3-CMXJmR77dsog5BtnCYEw","tokenId":"uGl7zjXgFmdau90K86M4PQ"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:19:46.270Z","userId":"usr_alice_secureshop","sessionId":"3-CMXJmR77dsog5BtnCYEw","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:19:46.330Z","userId":"usr_bob_secureshop","sessionId":"p-IYhzzaP1dqk2vBYp73YA","tokenId":"FFXfv3nvxT-EkdZCf27-aQ"}
+{"level":"security","type":"token.rejected","at":"2026-10-21T08:19:46.400Z","reason":"dpop_proof_replayed"}
+ [32m✓[39m src/server.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 523[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 13:49:43
+[2m   Duration [22m 2.75s[2m (transform 343ms, setup 0ms, collect 1.27s, tests 523ms, environment 0ms, prepare 303ms)[22m
+

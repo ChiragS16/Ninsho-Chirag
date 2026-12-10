@@ -1,0 +1,4 @@
+[t=0.1s] control: revoke fresh session → verify = TokenRevokedError
+[t=0.1s] waiting until t=134s (index TTL 130s, token acceptable until 140s)…
+[t=134.0s] before revokeSession: ACCEPTED; after revokeSession: ACCEPTED
+RESULT: REPRODUCED (revoked session's token still verifies for up to 10s)

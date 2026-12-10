@@ -1,0 +1,66 @@
+run directory: C:\Degree Yash\Ninsho\ninsho\research\validation\benchmarks\results\2026-10-21T08-47-13-720Z-6f82026-standard
+[verify-cost] trial 1 verify.ninsho-paseto.no-revocation   p50=0.323ms p99=1.786ms
+[verify-cost] trial 1 store.ninsho.exists                  p50=1.797ms p99=16.064ms
+[verify-cost] trial 1 verify.jwt-stateless                 p50=0.513ms p99=1.492ms
+[verify-cost] trial 1 verify.jwt-redis.redis               p50=2.350ms p99=7.508ms
+[verify-cost] trial 1 verify.ninsho-opaque.memory          p50=0.049ms p99=0.681ms
+[verify-cost] trial 1 verify.ninsho-paseto.redis           p50=2.217ms p99=15.630ms
+[verify-cost] trial 1 store.ioredis.get                    p50=1.376ms p99=14.663ms
+[verify-cost] trial 1 store.ioredis.exists                 p50=1.337ms p99=8.493ms
+[verify-cost] trial 1 store.ninsho.get                     p50=1.357ms p99=4.815ms
+[verify-cost] trial 1 verify.ninsho-opaque.redis           p50=1.743ms p99=15.746ms
+[verify-cost] trial 2 verify.ninsho-paseto.no-revocation   p50=0.491ms p99=2.123ms
+[verify-cost] trial 2 store.ioredis.exists                 p50=1.088ms p99=12.074ms
+[verify-cost] trial 2 verify.ninsho-opaque.memory          p50=0.037ms p99=0.467ms
+[verify-cost] trial 2 store.ninsho.get                     p50=1.245ms p99=16.026ms
+[verify-cost] trial 2 verify.ninsho-paseto.redis           p50=2.043ms p99=9.764ms
+[verify-cost] trial 2 verify.jwt-stateless                 p50=0.320ms p99=0.845ms
+[verify-cost] trial 2 store.ioredis.get                    p50=1.552ms p99=19.245ms
+[verify-cost] trial 2 verify.jwt-redis.redis               p50=2.094ms p99=5.149ms
+[verify-cost] trial 2 store.ninsho.exists                  p50=1.585ms p99=19.898ms
+[verify-cost] trial 2 verify.ninsho-opaque.redis           p50=1.200ms p99=4.568ms
+[verify-cost] trial 3 verify.ninsho-paseto.redis           p50=2.051ms p99=16.737ms
+[verify-cost] trial 3 store.ioredis.get                    p50=1.305ms p99=5.477ms
+[verify-cost] trial 3 verify.ninsho-paseto.no-revocation   p50=0.241ms p99=1.954ms
+[verify-cost] trial 3 verify.jwt-stateless                 p50=0.301ms p99=1.047ms
+[verify-cost] trial 3 store.ninsho.get                     p50=1.538ms p99=16.186ms
+[verify-cost] trial 3 verify.jwt-redis.redis               p50=2.163ms p99=5.914ms
+[verify-cost] trial 3 store.ioredis.exists                 p50=1.459ms p99=15.846ms
+[verify-cost] trial 3 verify.ninsho-opaque.memory          p50=0.007ms p99=0.022ms
+[verify-cost] trial 3 store.ninsho.exists                  p50=1.317ms p99=3.752ms
+[verify-cost] trial 3 verify.ninsho-opaque.redis           p50=1.588ms p99=16.662ms
+[http] trial 1 order: jwt-stateless, no-auth, ninsho-opaque, ninsho-paseto, jwt-redis
+[http] t1 jwt-stateless  c= 1 rps=  462 p50=1.94 p95=3.94 p99=7.16 non200=0
+[http] t1 jwt-stateless  c=16 rps=  963 p50=14.11 p95=34.96 p99=51.20 non200=0
+[http] t1 no-auth        c= 1 rps= 1141 p50=0.81 p95=1.35 p99=2.59 non200=0
+[http] t1 no-auth        c=16 rps= 1310 p50=10.54 p95=29.77 p99=52.39 non200=0
+[http] t1 ninsho-opaque  c= 1 rps=  302 p50=3.05 p95=5.27 p99=9.22 non200=0
+[http] t1 ninsho-opaque  c=16 rps=  933 p50=14.93 p95=30.97 p99=45.72 non200=0
+[http] t1 ninsho-paseto  c= 1 rps=  245 p50=3.69 p95=6.40 p99=11.73 non200=0
+[http] t1 ninsho-paseto  c=16 rps=  564 p50=24.13 p95=49.47 p99=97.17 non200=0
+[http] t1 jwt-redis      c= 1 rps=  251 p50=3.74 p95=5.85 p99=8.37 non200=0
+[http] t1 jwt-redis      c=16 rps=  801 p50=17.61 p95=35.58 p99=50.14 non200=0
+[http] trial 2 order: jwt-stateless, ninsho-opaque, no-auth, ninsho-paseto, jwt-redis
+[http] t2 jwt-stateless  c= 1 rps=  559 p50=1.75 p95=2.71 p99=4.90 non200=0
+[http] t2 jwt-stateless  c=16 rps=  518 p50=23.43 p95=74.61 p99=131.89 non200=0
+[http] t2 ninsho-opaque  c= 1 rps=  165 p50=4.93 p95=12.07 p99=21.43 non200=0
+[http] t2 ninsho-opaque  c=16 rps=  951 p50=14.98 p95=30.32 p99=39.16 non200=0
+[http] t2 no-auth        c= 1 rps= 1136 p50=0.83 p95=1.38 p99=2.68 non200=0
+[http] t2 no-auth        c=16 rps= 1361 p50=10.65 p95=22.51 p99=50.84 non200=0
+[http] t2 ninsho-paseto  c= 1 rps=  226 p50=3.93 p95=6.58 p99=9.67 non200=0
+[http] t2 ninsho-paseto  c=16 rps=  567 p50=24.94 p95=47.28 p99=65.05 non200=0
+[http] t2 jwt-redis      c= 1 rps=  261 p50=3.67 p95=5.61 p99=7.89 non200=0
+[http] t2 jwt-redis      c=16 rps=  804 p50=17.03 p95=37.97 p99=54.35 non200=0
+[http] trial 3 order: no-auth, ninsho-opaque, jwt-stateless, ninsho-paseto, jwt-redis
+[http] t3 no-auth        c= 1 rps= 1043 p50=0.91 p95=1.47 p99=2.91 non200=0
+[http] t3 no-auth        c=16 rps= 1222 p50=11.29 p95=27.49 p99=46.48 non200=0
+[http] t3 ninsho-opaque  c= 1 rps=  287 p50=3.19 p95=5.36 p99=7.49 non200=0
+[http] t3 ninsho-opaque  c=16 rps=  978 p50=14.08 p95=29.90 p99=40.75 non200=0
+[http] t3 jwt-stateless  c= 1 rps=  488 p50=1.89 p95=3.24 p99=5.83 non200=0
+[http] t3 jwt-stateless  c=16 rps= 1059 p50=13.15 p95=33.31 p99=47.94 non200=0
+[http] t3 ninsho-paseto  c= 1 rps=  275 p50=3.51 p95=5.33 p99=7.52 non200=0
+[http] t3 ninsho-paseto  c=16 rps=  420 p50=29.73 p95=82.77 p99=99.35 non200=0
+[http] t3 jwt-redis      c= 1 rps=  213 p50=3.96 p95=8.70 p99=17.09 non200=0
+[http] t3 jwt-redis      c=16 rps=  577 p50=25.39 p95=53.84 p99=68.14 non200=0
+summary: C:\Degree Yash\Ninsho\ninsho\research\validation\benchmarks\results\2026-10-21T08-47-13-720Z-6f82026-standard\summary.md
+exit=0

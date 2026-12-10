@@ -1,0 +1,385 @@
+
+> ninsho@0.1.1 test
+> npm run test --workspaces --if-present && node --test manualtest/three-demos.test.mjs
+
+
+> @ninshorg/client@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/client
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:53.869Z","userId":"user_alice","sessionId":"mqjEwQVACZyaLZO_fvFtCw","tokenId":"Pow2-D81G55E8eflpFTksA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:53.954Z","userId":"user_alice","sessionId":"SLzeVnyf6KwotP12TwcHvA","tokenId":"ererqFELE6BSQlbPeKUYrQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:54.063Z","userId":"user_alice","sessionId":"8_kjKV3uDZS15PETPsjA1Q","tokenId":"BucZk8VThJ-AHo1QQF9KRA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:54.147Z","userId":"user_alice","sessionId":"OrmFy4xZ_AJzY_irUTli-g","tokenId":"WhXU6uz_FxDUGI3fOAaWRQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:55.689Z","userId":"alice","sessionId":"p4j9rfPiRs3_iFu98Lr_4Q","tokenId":"4Nmi3QzWXZbyFo8yglZhKA"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:53:55.705Z","userId":"alice","sessionId":"p4j9rfPiRs3_iFu98Lr_4Q","tokenId":"0FoaPjjygc0uVT5aKXDtyg"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:53:55.710Z","userId":"alice","sessionId":"p4j9rfPiRs3_iFu98Lr_4Q","tokenId":"CxrmLrWRaMDnEk_Ew5Hldg","reason":"grace_window"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:53:56.770Z","userId":"user_alice","sessionId":"OrmFy4xZ_AJzY_irUTli-g","tokenId":"eqIVeTA7zfIczzW9-qkvmQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:53:56.783Z","userId":"user_alice","sessionId":"q3842UXsO9PhwQTEFEdBsQ","tokenId":"_PJHWuuxW6eA8IXG2KyEOA"}
+
+ Test Files  6 passed (6)
+      Tests  117 passed (117)
+   Start at  14:23:51
+   Duration  5.17s (tests 74%, transform 15%, import 10%, worker 1%)
+
+    Isolate  6 workers spawned · ~491ms startup each (spawn + environment, per file)
+             at least ~491ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> @ninshorg/core@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/core
+
+
+ Test Files  3 passed (3)
+      Tests  97 passed (97)
+   Start at  14:23:58
+   Duration  2.26s (tests 52%, transform 34%, import 10%, worker 4%)
+
+
+> @ninshorg/server@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/server
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.454Z","userId":"user_alice","sessionId":"lAWUsbDSUfWeuJ-_Fp-CUA","tokenId":"XP8A9frnwjTEdHByynK5Dw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.535Z","userId":"user_alice","sessionId":"Hq1afyrh47847Rgvpj6cUw","tokenId":"574Ru_TvA_1fmEiG72LHAQ"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:54:28.537Z","userId":"user_alice","sessionId":"Hq1afyrh47847Rgvpj6cUw","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.568Z","userId":"user_root","sessionId":"fPTOw8oH5WNxrO4DtOnwLg","tokenId":"a9W-1shW33dGv4kAcx8GMA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.585Z","userId":"user_alice","sessionId":"77qeQZ8KjMu_e-Fsu4IyQw","tokenId":"HWQB60lcF3Gc4ivu08VEBg"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:28.589Z","userId":"user_alice","sessionId":"77qeQZ8KjMu_e-Fsu4IyQw","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.612Z","userId":"user_alice","sessionId":"yGQx80xPQJ7Ie8c2GeE3dA","tokenId":"OeqEuYpbY5R_fFCcTrvsEw"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:28.614Z","userId":"user_alice","sessionId":"yGQx80xPQJ7Ie8c2GeE3dA","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.621Z","userId":"user_alice","sessionId":"FiSJkleNHGVKk8uSUxCFFQ","tokenId":"QrzFOz0WLkNdIKtgOwBlpQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:28.624Z","userId":"user_alice","sessionId":"FiSJkleNHGVKk8uSUxCFFQ","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.630Z","userId":"user_alice","sessionId":"hmbEZ3W1007n_pT5RxuHww","tokenId":"buJXWut8oD9r4iqXo3DETw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.635Z","userId":"user_alice","sessionId":"MoIWUIvYRnGZjwdLpccaKw","tokenId":"8ugQT-6sxrjEDdaNlQoDIg"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:54:28.637Z","userId":"user_alice","sessionId":"MoIWUIvYRnGZjwdLpccaKw","tokenId":"-Eq8ySmAoqZ4Om-2dhuarQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.833Z","userId":"user_alice","sessionId":"ciRoKr4WMrONOw1i-Jli8g","tokenId":"xidQv3wcXFGU4MRlJae2gg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.923Z","userId":"user_alice","sessionId":"2TDfmVdogMXahSGSSeGVvQ","tokenId":"ZL0-FPOBSc_K4vXK-eFL_A"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:54:28.925Z","userId":"user_alice","sessionId":"2TDfmVdogMXahSGSSeGVvQ","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.959Z","userId":"user_alice","sessionId":"-WLZfU4KjKwDw3CpLpfWnA","tokenId":"nE39jiIp9SOc4EMIKcj89g"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.975Z","userId":"user_root","sessionId":"lSym-cGxMpUZhwbbjWYMug","tokenId":"U2_eNzwlE8nnW0zPmqgfaQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:28.989Z","userId":"user_alice","sessionId":"GptFWQdAKTNqCOBXoGEQwQ","tokenId":"CcHndTFfXo7kXiZ4I5L-og"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:28.997Z","userId":"user_alice","sessionId":"GptFWQdAKTNqCOBXoGEQwQ","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.005Z","userId":"user_alice","sessionId":"A7nf0kET8vlqObLeNwiJPQ","tokenId":"edY3EtdfE-rTVcLZnHTlrQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:29.011Z","userId":"user_alice","sessionId":"A7nf0kET8vlqObLeNwiJPQ","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.017Z","userId":"user_alice","sessionId":"97PtLKyPaOdAiutDEAna3Q","tokenId":"ZHyfF6TjKN79uyUaYGriiA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:29.028Z","userId":"user_alice","sessionId":"97PtLKyPaOdAiutDEAna3Q","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.033Z","userId":"user_alice","sessionId":"EPSdaAqyZJwfip7pYNiVCA","tokenId":"gpVSnfPLmPiKzalGCeiRRA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:29.050Z","userId":"user_alice","sessionId":"EPSdaAqyZJwfip7pYNiVCA","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.055Z","userId":"user_alice","sessionId":"peyWZbAGKxaSpINnRhZulw","tokenId":"BV_FpcdvL4ISpIvn-7i2sQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:29.060Z","userId":"user_alice","sessionId":"peyWZbAGKxaSpINnRhZulw","reason":"ownership could not be determined"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.065Z","userId":"user_alice","sessionId":"WMzVrXJ-NrtT4XXsRP9VTg","tokenId":"_ka9p0X6SINS7eE8cRnwtQ"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:54:29.068Z","userId":"user_alice","sessionId":"WMzVrXJ-NrtT4XXsRP9VTg","tokenId":"mrg_jkVwKO22nzmAtSSemg"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:29.743Z","userId":"user_alice","sessionId":"MoIWUIvYRnGZjwdLpccaKw","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.766Z","userId":"user_alice","sessionId":"-R95tPyVfWRccMfS2Etp7g","tokenId":"tVSySO5PUZL40-YVtunx1A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:29.793Z","userId":"user_alice","sessionId":"l-4l9DErKcSMl5TSQ5Gk8g","tokenId":"sCudE64JiMB6k0WiEg5xGg"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.188Z","userId":"user_alice","sessionId":"WMzVrXJ-NrtT4XXsRP9VTg","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.197Z","userId":"user_alice","sessionId":"NiFyG9_yqjrDpKX67OhCnw","tokenId":"1tLLslvTD2_8nmY1K_nFyQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.209Z","userId":"user_root","sessionId":"W9QcUErhOLWJdWDR22M3dg","tokenId":"vTwRotenMN1RCMNKr7SyPQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.232Z","userId":"user_alice","sessionId":"0312sw2UEO6ePR1KOFKw-Q","tokenId":"OJspp38EbZvGpu1k4ANujA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.239Z","userId":"user_alice","sessionId":"0312sw2UEO6ePR1KOFKw-Q","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.259Z","userId":"user_alice","sessionId":"WO4woP6LqXh9QQvZHjp76w","tokenId":"-V9Tp7NG80G80JhdFnS3Gw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.281Z","userId":"user_alice","sessionId":"DnMCkTYQacWq4bEPI8Pmdw","tokenId":"YCnKcRUDukfEOhvf6eSNFQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.302Z","userId":"user_alice","sessionId":"b051O2SBXfkKQyfA7Uieuw","tokenId":"-4gWRwtcyd3g7KwIhgfv7w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.661Z","userId":"user_alice","sessionId":"-7bkJ8hshbeciEjWxFH9IQ","tokenId":"iCYNVyfoFmWF7NTRE53Pow"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.784Z","userId":"user_alice","sessionId":"gWORZ1XAJTx3bRZdDKhx3g","tokenId":"uT7ttmEqAk4_sMHSTUkVMg"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:54:30.787Z","userId":"user_alice","sessionId":"gWORZ1XAJTx3bRZdDKhx3g","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.801Z","userId":"user_root","sessionId":"QSB16p2u4C1BRRkdC1ZpBw","tokenId":"sodyS5ymhVi7gqD3RGVdmQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.807Z","userId":"user_alice","sessionId":"YD1yDueYwZK6uCZ56f4VIw","tokenId":"ioBtPeUVj37dRITPejdzKQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.810Z","userId":"user_alice","sessionId":"YD1yDueYwZK6uCZ56f4VIw","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.825Z","userId":"user_alice","sessionId":"BF-nbMXeoMW6m37hPWsHpg","tokenId":"KBFEfDDsrFGzLnzxb22e8w"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.831Z","userId":"user_alice","sessionId":"BF-nbMXeoMW6m37hPWsHpg","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.834Z","userId":"user_alice","sessionId":"N59NN5byyZ-97UodoAGwcQ","tokenId":"AsrSGvpLB2JvjvIxUE0zGA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.838Z","userId":"user_alice","sessionId":"N59NN5byyZ-97UodoAGwcQ","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.840Z","userId":"user_alice","sessionId":"4Lp_eQrciTzIWzB_8LI7QQ","tokenId":"Ohzpn02tmNkEhOXdhZn49w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.846Z","userId":"user_alice","sessionId":"VQFgVJNEWAslkIfdw5ig9Q","tokenId":"Ktc8b4Nlo2GqWJHDLYBCSQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.850Z","userId":"user_alice","sessionId":"VQFgVJNEWAslkIfdw5ig9Q","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.853Z","userId":"user_alice","sessionId":"P5onYT5SAN7CM-PocvwQYQ","tokenId":"4gKexPw_KUjr-90dxm2sYA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:30.856Z","userId":"user_alice","sessionId":"P5onYT5SAN7CM-PocvwQYQ","reason":"ownership could not be determined"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.858Z","userId":"user_alice","sessionId":"LxQ7u3_SZYzdZHUwsYZnlA","tokenId":"7ZSMYlx-R6aT_qcJdmJZ3A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.863Z","userId":"user_alice","sessionId":"zNXd778ETwjaf1aFSDRlMQ","tokenId":"BCHbEbaMTmZhayEahZjxUA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:30.867Z","userId":"user_alice","sessionId":"ngLk821dfa5nUtvYWszxTA","tokenId":"T7O1DugQrme3Gsbj7bmGSQ"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:54:30.870Z","userId":"user_alice","sessionId":"ngLk821dfa5nUtvYWszxTA","tokenId":"9jImgGLsT5NH1ZGzcNwpIw"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:31.987Z","userId":"user_alice","sessionId":"ngLk821dfa5nUtvYWszxTA","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:31.990Z","userId":"user_root","sessionId":"2QhXUeOHLrL8_cyb_772_Q","tokenId":"vWdwxLqoC-40GJYhYMAuCw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:31.992Z","userId":"user_alice","sessionId":"PqhIlIcaN68xW7ySP-pNpQ","tokenId":"wuaJePUEMSNgX9hIsnLxYQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:54:31.993Z","userId":"user_alice","sessionId":"PqhIlIcaN68xW7ySP-pNpQ","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:31.995Z","userId":"user_alice","sessionId":"qxx5Sl2uvriPVEyyXTgfqw","tokenId":"zQO_QusQFjzxZqyIclXZyA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:32.003Z","userId":"user_alice","sessionId":"265TwS2PLmEe9f5dw3LGzA","tokenId":"KuFmggIpkXjO6FWlaf-PrA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:32.031Z","userId":"user_alice","sessionId":"cb3sdl8DE5X4-FnaGEYaiA","tokenId":"NN3MKZb0KB-mWVBuSv2kQA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:54:32.044Z","userId":"user_alice","sessionId":"h43CIscV3B4mw_AMsnH72w","tokenId":"CNqZnQYzQbfeHFzEHgmCaA"}
+{"level":"error","message":"ninsho: audit sink threw; security events are being dropped","reason":"log pipeline down","at":"2026-10-21T08:54:41.459Z"}
+ ❯ src/__tests__/redis-persistence.test.ts (7 tests | 2 failed) 54952ms
+   ❯ Redis persistence and recovery (Docker-managed instances) (7)
+     ❯ complete data loss (Redis restarted without persistence data) (2)
+       × PASETO: previously revoked tokens become usable again — a documented, unresolved limitation 5802ms
+     ❯ snapshot rollback (1)
+       × restoring an older RDB snapshot discards revocations that occurred after it, resurrecting PASETO tokens 10429ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > complete data loss (Redis restarted without persistence data) > PASETO: previously revoked tokens become usable again — a documented, unresolved limitation
+Error: Command failed: docker run -d --rm --name ninsho-dataloss-paseto-nLy2QIEb -p 127.0.0.1:57121:6379 -v "C:/Users/Yash/AppData/Local/Temp/ninsho-redis-test-Sf1bos":/data redis:7-alpine redis-server --save 1 1 --dir /data --dbfilename dump.rdb
+docker: Error response from daemon: Conflict. The container name "/ninsho-dataloss-paseto-nLy2QIEb" is already in use by container "58a6701249deb5105b7b2e4814dcfd8cf7db1a37c43bef3d1e24e97e11cb10e0". You have to remove (or rename) that container to be able to reuse that name.
+See 'docker run --help'.
+
+ ❯ startRedis src/__tests__/redis-persistence.test.ts:126:3
+    124|   // This is aggressive — production would never use this — but it ens…
+    125|   // writes reach the RDB file within the test's timeframe.
+    126|   execSync(
+       |   ^
+    127|     `docker run -d --rm ` +
+    128|     `--name ${containerName} ` +
+ ❯ restartRedis src/__tests__/redis-persistence.test.ts:180:3
+ ❯ src/__tests__/redis-persistence.test.ts:614:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/redis-persistence.test.ts > Redis persistence and recovery (Docker-managed instances) > snapshot rollback > restoring an older RDB snapshot discards revocations that occurred after it, resurrecting PASETO tokens
+Error: Command failed: docker run -d --rm --name ninsho-rollback-nAKeqScQ -p 127.0.0.1:57126:6379 -v "C:/Users/Yash/AppData/Local/Temp/ninsho-redis-test-pPi0w5":/data redis:7-alpine redis-server --save 1 1 --dir /data --dbfilename dump.rdb
+docker: Error response from daemon: Conflict. The container name "/ninsho-rollback-nAKeqScQ" is already in use by container "34df723ce512662c896a7ed3fbccf4c13cbdcbe9d6abf1972130a92143787d62". You have to remove (or rename) that container to be able to reuse that name.
+See 'docker run --help'.
+
+ ❯ startRedis src/__tests__/redis-persistence.test.ts:126:3
+    124|   // This is aggressive — production would never use this — but it ens…
+    125|   // writes reach the RDB file within the test's timeframe.
+    126|   execSync(
+       |   ^
+    127|     `docker run -d --rm ` +
+    128|     `--name ${containerName} ` +
+ ❯ restartRedis src/__tests__/redis-persistence.test.ts:180:3
+ ❯ src/__tests__/redis-persistence.test.ts:692:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  2 failed | 1115 passed (1117)
+   Start at  14:24:02
+   Duration  60.79s (tests 89%, import 8%, transform 3%)
+
+    Isolate  27 workers spawned · ~463ms startup each (spawn + environment, per file)
+             at least ~3.70s faster with isolate: false — reuses workers across files instead of one per file
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Degree Yash\Ninsho\ninsho\packages\server
+npm error workspace @ninshorg/server@0.1.1
+npm error location C:\Degree Yash\Ninsho\ninsho\packages\server
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c vitest run
+
+
+> @ninshorg/webauthn@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/webauthn
+
+
+ Test Files  14 passed (14)
+      Tests  623 passed (623)
+   Start at  14:25:05
+   Duration  22.84s (tests 90%, transform 5%, import 4%, worker 1%)
+
+    Isolate  14 workers spawned · ~563ms startup each (spawn + environment, per file)
+             at least ~2.06s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> @ninshorg/example-express-api@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/examples/express-api
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:36.197Z","userId":"usr_ff00dedf-182f-4397-812b-e96cc478f14a","sessionId":"ULGLyXwCLe7A46Na1_EweA","tokenId":"r8iWmPKDegEXzZ5_kh7few"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:36.233Z","userId":"usr_fad8b97a-84d6-434d-be10-5240b068d652","sessionId":"tWhdE-uuhNGGBUMRJgeO7w","tokenId":"YAna0ZVvbxTM_Mf7tr29RQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:36.239Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","sessionId":"oMakfJJk_RokBc3MYwG96Q","tokenId":"q-PH-Zd37QykvLpuclhOaQ"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:36.288Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:36.309Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:36.367Z","userId":"usr_ff00dedf-182f-4397-812b-e96cc478f14a","sessionId":"DllphVH5H7-_6_gKRckBkw","tokenId":"Z3S-Lkhd7UsUCc_7gFsyYA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:38.005Z","userId":"usr_8f5a7618-2f60-4110-98f0-16aff8770c98","sessionId":"Z6qaSHF_0MGxBCAs_8mI2w","tokenId":"v9DF0s_epM1v5eMOqkdFhA"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:38.036Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","sessionId":"oMakfJJk_RokBc3MYwG96Q","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:55:38.040Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:38.237Z","userId":"usr_7bb1bdc4-2292-4285-a44b-e2cab8986c68","sessionId":"9Ry6aNIwLHzbfxF36z2whQ","tokenId":"uERzmgVt3NTK1S_SZqN5nA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:38.325Z","userId":"usr_7bb1bdc4-2292-4285-a44b-e2cab8986c68","sessionId":"UXJW1FW28w1H_EZkCR38uA","tokenId":"nlJwcgRVnulFLMZpiduRVw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:39.562Z","userId":"usr_8f5a7618-2f60-4110-98f0-16aff8770c98","sessionId":"qhPOGZx1oiJ5K9QQNHo78A","tokenId":"Nfp3N6sSCYPTP6pRWaMUmA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:39.686Z","userId":"usr_6bdab57f-d7ec-463f-9254-f06478eeb81c","sessionId":"qp_942jchAst7SN6vtSjCA","tokenId":"95fDYH5vvWa7UYFd38Ufiw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:39.811Z","userId":"usr_d9e7158e-356e-495c-b9c2-a193a64759c9","sessionId":"A2kFlmy-qFEDbH73OtDKaA","tokenId":"-L066uzFbyjZZnDmzWP3oQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:39.866Z","userId":"usr_d9e7158e-356e-495c-b9c2-a193a64759c9","sessionId":"ilNjuW3liQQZpZys_xyysg","tokenId":"4d6G6dJe9AczrfiCOPyspw"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:55:39.874Z","userId":"usr_d9e7158e-356e-495c-b9c2-a193a64759c9","sessionId":"ilNjuW3liQQZpZys_xyysg","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:41.047Z","userId":"usr_2c0902f7-8fc4-4cd3-b91c-eccf887c52a6","sessionId":"mG3SxZ8pbt0NejN99qR9Zg","tokenId":"A4CQo3lLhZJJ76wMDs82Zg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:41.325Z","userId":"usr_1054c24b-6023-442d-ab66-d06ec4c7aecf","sessionId":"8YQx6lXCSnmQYhh7fLYCdA","tokenId":"l_dYo6tU3-GS-OAfFEx1EA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:42.736Z","userId":"usr_3f639bed-cc0d-426d-becd-2cc788dc5fcc","sessionId":"hiS63tuT5-1_odeJZHeTSg","tokenId":"lRJ6N5J4sZBMouImIIr4XA"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:42.753Z","userId":"usr_3f639bed-cc0d-426d-becd-2cc788dc5fcc","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:42.763Z","userId":"usr_3f639bed-cc0d-426d-becd-2cc788dc5fcc","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:42.928Z","userId":"usr_87ae0d17-5ef8-4e64-9173-517a7161b95f","sessionId":"jIZkzYfBUd_qwM9a-As8eQ","tokenId":"ZlrKCLbxggbpXeKyHks0Fg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:44.162Z","userId":"usr_2a9539be-1d27-4441-b4e5-6c0a6e04f822","sessionId":"AzYpnhRaix_ve-71dqXKOg","tokenId":"BNyJR42TvdgfCrTl1FauCg"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:44.267Z","userId":"usr_3f639bed-cc0d-426d-becd-2cc788dc5fcc","sessionId":"hiS63tuT5-1_odeJZHeTSg","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:55:44.268Z","userId":"usr_3f639bed-cc0d-426d-becd-2cc788dc5fcc","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:44.497Z","userId":"usr_b7c9b791-864e-46f1-99fe-489a787901e9","sessionId":"QecxRBfiItRi8yn1K5D_mw","tokenId":"qcEyen_Bnqg2Yc6C_S8Rag"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:44.580Z","userId":"usr_b7c9b791-864e-46f1-99fe-489a787901e9","sessionId":"lB9D5PZFPzDctdYOjysysg","tokenId":"UNJ92nT2GmnPmbGzDdyK8A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:44.603Z","userId":"usr_b7c9b791-864e-46f1-99fe-489a787901e9","sessionId":"zs3y-qBO0xKUwqH_QpG4XA","tokenId":"t_DMtkye78zCK-N2lnKAdQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:45.754Z","userId":"usr_2a9539be-1d27-4441-b4e5-6c0a6e04f822","sessionId":"Z27UHJ31jK3Ff_OR9W_BTg","tokenId":"dt01rPvXj89lIAAnAoqqtw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:45.896Z","userId":"usr_56ca8c56-58ec-4e41-8280-6d1d9136c3d0","sessionId":"JBJkjsklLCaUH6iEQzuyBQ","tokenId":"cg-Hig0NW5BlpqGye3kY_A"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:45.905Z","userId":"usr_56ca8c56-58ec-4e41-8280-6d1d9136c3d0","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:45.911Z","userId":"usr_56ca8c56-58ec-4e41-8280-6d1d9136c3d0","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:46.173Z","userId":"usr_10933bf9-fe1d-46fc-b2b5-e99bf5cb8883","sessionId":"NRW-swqXiQkZm9HlNoo95w","tokenId":"7lnXW4m5u7hTRF5iph59vg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:47.482Z","userId":"usr_96153a1e-af53-4935-85df-427e398f3783","sessionId":"uZXaqAkqhcJSCjHddsgucA","tokenId":"Nxqb8wWhTPg3cJp2P43Ivw"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:47.562Z","userId":"usr_56ca8c56-58ec-4e41-8280-6d1d9136c3d0","sessionId":"JBJkjsklLCaUH6iEQzuyBQ","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:55:47.562Z","userId":"usr_56ca8c56-58ec-4e41-8280-6d1d9136c3d0","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:47.896Z","userId":"usr_60246ec1-c10a-4ce7-a360-ffd09e5dfc04","sessionId":"SJuzGCV_kdV9QIstqo7eiA","tokenId":"ajP9sQqC5P9KLwToeBPBLA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:49.019Z","userId":"usr_b8aa5b97-c07b-4a63-b512-1138d402b1c6","sessionId":"knbAOkPGhDP_6vcST8dD5g","tokenId":"9Zcz635PB8r-PfGUsEdLdQ"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:49.026Z","userId":"usr_b8aa5b97-c07b-4a63-b512-1138d402b1c6","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:49.041Z","userId":"usr_b8aa5b97-c07b-4a63-b512-1138d402b1c6","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:49.414Z","userId":"usr_77705ca0-e2f5-40da-a182-33de0a791585","sessionId":"In_KffwzQIpVr0tCb8Kurw","tokenId":"L5vbo3u4q7ozeJ3ZmAskOw"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:50.286Z","userId":"usr_b8aa5b97-c07b-4a63-b512-1138d402b1c6","sessionId":"knbAOkPGhDP_6vcST8dD5g","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:55:50.286Z","userId":"usr_b8aa5b97-c07b-4a63-b512-1138d402b1c6","reason":"credential_changed"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:55:50.543Z","userId":"usr_77705ca0-e2f5-40da-a182-33de0a791585","sessionId":"In_KffwzQIpVr0tCb8Kurw","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:52.072Z","userId":"usr_e08f5338-1b1c-4621-a73a-34ea0918f2d7","sessionId":"vMkjGRaTFMBS3qTrXIQl_w","tokenId":"nqiBWPaDeujMARBfpNpZsw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:52.218Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","sessionId":"pUpfnHgfUKJNbYb9uXGe2w","tokenId":"FFJKIzb0D61wBvwkqwq4Og"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:52.223Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","reason":"password-reset"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:52.227Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:52.236Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:52.473Z","userId":"usr_936d9638-1f19-4feb-9df2-54b268a5cc19","sessionId":"mwuAeyO-PlZpWiFMOg9O9A","tokenId":"JBl_I1nTlvLkUkdYuOgnew"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:53.694Z","userId":"usr_d200a07b-e2ca-4780-808c-987fa1c34f11","sessionId":"L48BQW4urA2BIrh5i9sOuw","tokenId":"XKLobcUvDLIiZLjZHUfNxA"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:53.790Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","sessionId":"pUpfnHgfUKJNbYb9uXGe2w","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:55:53.790Z","userId":"usr_45a82afa-4edd-4e99-b8ef-4d00bfa1d373","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:54.233Z","userId":"usr_cd22e817-467a-49cd-94ed-5bd2024d2d69","sessionId":"WVuHBnl4e1AQ1rfWYCAWfg","tokenId":"tBQSNYifeR_Gw49Ipa1geQ"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:55:55.349Z","userId":"usr_cd22e817-467a-49cd-94ed-5bd2024d2d69","sessionId":"WVuHBnl4e1AQ1rfWYCAWfg","tokenId":"Z1fMjSZi45WJc5UtvQPNKQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:55:55.365Z","userId":"usr_cd22e817-467a-49cd-94ed-5bd2024d2d69","sessionId":"WVuHBnl4e1AQ1rfWYCAWfg","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:55.367Z","userId":"usr_3bc55a5e-1088-48c2-9f5e-f1013df7f0ec","sessionId":"xYEB7yqg5RmpYMDT0_hYsQ","tokenId":"JSPkhcocG1bNi_uYqm-TzA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:55.436Z","userId":"usr_1374c901-2849-4403-8d0a-dfb0d9e84f3e","sessionId":"8h5J3oAxPJHTZ0DgvwGgaA","tokenId":"eqdqe8y3rDjX-fed9nrnVA"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:55.447Z","userId":"usr_1374c901-2849-4403-8d0a-dfb0d9e84f3e","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:57.195Z","userId":"usr_81ca8a9a-1985-4538-b87f-f38733418324","sessionId":"L22jGjLrysLGs9_0lNA7dw","tokenId":"o6TcshItptFr9ntCKco0lQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:57.234Z","userId":"usr_81ca8a9a-1985-4538-b87f-f38733418324","sessionId":"v9Cq0npyPKW4gG2XTQ3ykw","tokenId":"6UUhL4aBZ3FF6F0GZAGDTA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:57.251Z","userId":"usr_aeb02dce-dfcc-4b3b-ab66-53065c1b8307","sessionId":"kC7F9iFxPoxaiT1VDwbo7w","tokenId":"VnG-QnNSYgFk-2I9_OgYJw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:57.452Z","userId":"usr_50d7eaa7-e6b0-45a2-8d2f-2145ca7289ef","sessionId":"UAMcKOFYkfH6UeynSvbWbA","tokenId":"Nvg0idICgYOn5x4tSJ8vQA"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:57.465Z","userId":"usr_50d7eaa7-e6b0-45a2-8d2f-2145ca7289ef","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:59.093Z","userId":"usr_3fbaeee3-cb9c-4cfa-b848-f3b9e7ff3fd7","sessionId":"3YuL5YEduKys_3B9qQxWnw","tokenId":"s7dlGzNbqL5D-UpsjBEVKg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:59.177Z","userId":"usr_49d09724-7bcf-4740-9b0f-b7530b216937","sessionId":"-JWVsR8t6u4D8N5-FXXNaA","tokenId":"N4SX00D6bx9K_EAbMxUIyQ"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:55:59.196Z","userId":"usr_49d09724-7bcf-4740-9b0f-b7530b216937","sessionId":"-JWVsR8t6u4D8N5-FXXNaA","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:55:59.320Z","userId":"usr_8536b34e-152d-4fc6-9188-50406c9ffb58","sessionId":"-8J_06hPEQY6TM0k0r77VQ","tokenId":"aTbprkUqQQfHmqgtqNcYOw"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:55:59.330Z","userId":"usr_8536b34e-152d-4fc6-9188-50406c9ffb58","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:55:59.344Z","userId":"usr_8536b34e-152d-4fc6-9188-50406c9ffb58","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:01.072Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"vTxKNRzzllLHic8CQLTsbg","tokenId":"oEVueUDc9L5160gRoPuYgA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:01.094Z","userId":"usr_b07a6732-05c1-4c2b-bcc5-30364c6fdc90","sessionId":"JkMr1uDNb1LHaSMtFg4sVg","tokenId":"LmR4RrY3PgmF0N7a8j0iRQ"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:01.210Z","userId":"usr_8536b34e-152d-4fc6-9188-50406c9ffb58","sessionId":"-8J_06hPEQY6TM0k0r77VQ","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:56:01.210Z","userId":"usr_8536b34e-152d-4fc6-9188-50406c9ffb58","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:02.934Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"PCtakrjPx8CD0WJKl3c4HA","tokenId":"9Z8NkkNVVzBwB3zzjmGesw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:03.002Z","userId":"usr_b9f91e97-a047-4f8d-8b30-9bd5240084d2","sessionId":"kVB7SZRw8Qq7LPvA-lktjA","tokenId":"BU2qaMd9u_86jNr5C_6BRA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:03.066Z","userId":"usr_e988362f-d8c3-42b2-8238-c32ff0e26efe","sessionId":"7wB-gwUXnDqd7ATZ3Vrvow","tokenId":"0W8l3n62ZDPgLVvRy7i_nw"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:56:03.073Z","userId":"usr_e988362f-d8c3-42b2-8238-c32ff0e26efe","reason":"password-reset"}
+{"level":"security","type":"onetime.consumed","at":"2026-10-21T08:56:03.078Z","userId":"usr_e988362f-d8c3-42b2-8238-c32ff0e26efe","reason":"password-reset"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:04.785Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"FJkaDk9_8uqH4rf8-Cf8Og","tokenId":"Jx5APJjfHntK0iFQhLEnSg"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:04.799Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"vTxKNRzzllLHic8CQLTsbg","reason":"logout_all"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:04.800Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"PCtakrjPx8CD0WJKl3c4HA","reason":"logout_all"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:04.800Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","sessionId":"FJkaDk9_8uqH4rf8-Cf8Og","reason":"logout_all"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:56:04.803Z","userId":"usr_d73d029c-3cdb-43b6-b3b5-bd2b268f10da","reason":"logout_all"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:04.980Z","userId":"usr_ca8d91b3-3e6a-44bb-abc0-87abbafbb61e","sessionId":"LRqJYYPGJ_N07y7xMHBTqA","tokenId":"PJxCudcrBiapqWQ8xXyByg"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:04.988Z","userId":"usr_e988362f-d8c3-42b2-8238-c32ff0e26efe","sessionId":"7wB-gwUXnDqd7ATZ3Vrvow","reason":"credential_changed"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:56:04.988Z","userId":"usr_e988362f-d8c3-42b2-8238-c32ff0e26efe","reason":"credential_changed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:06.868Z","userId":"usr_a225d332-c526-44d3-8d1d-a80aafede595","sessionId":"7GC8EcbEt35OfjoP3Bliug","tokenId":"QtDuxU3_3lXFwnY2qSFpXQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:56:06.877Z","userId":"usr_a225d332-c526-44d3-8d1d-a80aafede595","sessionId":"7GC8EcbEt35OfjoP3Bliug","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:07.069Z","userId":"usr_7dea7bed-5810-4409-8ff0-9b54d3244b8d","sessionId":"PpVYsUydmRCeBlSU2li3YA","tokenId":"MELYOnl_Jfx5r0JjPytidg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:07.095Z","userId":"usr_eeab94d7-1d4a-46c0-82bf-7265e410e2ca","sessionId":"bQOH2j4hpAKfkX4L9u39gg","tokenId":"G7tWJGWjSWH58mX2M-YQ8w"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:56:07.111Z","userId":"usr_eeab94d7-1d4a-46c0-82bf-7265e410e2ca","reason":"password-reset"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:56:07.119Z","userId":"usr_eeab94d7-1d4a-46c0-82bf-7265e410e2ca","reason":"password-reset"}
+{"level":"security","type":"onetime.issued","at":"2026-10-21T08:56:07.124Z","userId":"usr_eeab94d7-1d4a-46c0-82bf-7265e410e2ca","reason":"password-reset"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:07.129Z","ip":"127.0.0.1","reason":"password_forgot"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:07.137Z","ip":"127.0.0.1","reason":"password_forgot"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:07.141Z","ip":"127.0.0.1","reason":"password_forgot"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:08.786Z","userId":"usr_d25f78b4-a57c-41a2-8433-3c407ec8de1f","sessionId":"w12ZbupzuNeC9sKFmc7_ww","tokenId":"yUHL68Pp7bPwTQ2rAqhA-w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:08.813Z","userId":"usr_d25f78b4-a57c-41a2-8433-3c407ec8de1f","sessionId":"d_MjG8HMLCaItJQgmCOe3A","tokenId":"x61JQ5soaBDlYtRuBCfH8g"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:08.830Z","userId":"usr_d25f78b4-a57c-41a2-8433-3c407ec8de1f","sessionId":"Rksi091kesaYikfRqmJLjw","tokenId":"Afc-3qrpSs_uTl6qXBNywQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:08.840Z","userId":"usr_d25f78b4-a57c-41a2-8433-3c407ec8de1f","sessionId":"xhsS5ugrBqVNmkGbhUX9vw","tokenId":"E0k618URAX2FVJDXbHJuhQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:09.879Z","userId":"usr_a0cb8757-f026-42b1-ad46-df0fa9ee4497","sessionId":"96qTGSXD1uqcU4krialrZg","tokenId":"gKkJlCcXcUuW6-IUYNjNDA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:10.239Z","userId":"usr_697f46aa-2cfd-4d69-b8d3-6ee002455c02","sessionId":"n5SQFaLP3fsilgVO64vB7A","tokenId":"Dxgeczxh6U6tkKUuf93ekA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:10.274Z","userId":"usr_697f46aa-2cfd-4d69-b8d3-6ee002455c02","sessionId":"9eCDsCRIOFdtUwBlII70yg","tokenId":"gbng9up1X53AZSeFfy3ezw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:11.420Z","userId":"usr_1663e472-507c-42a1-8c90-c284e6be7c24","sessionId":"kZHqoxKfsqScj7fYrOVYKg","tokenId":"lmB-TuAnCV8jFnl6Ookzxg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:11.824Z","userId":"usr_61b89fe0-d5ac-4a0c-8998-6e89639d12f5","sessionId":"W2bzrmCyhWn019ssG4QPFw","tokenId":"8RAhsmh4cJHJkuwfkCqkwA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:11.850Z","userId":"usr_61b89fe0-d5ac-4a0c-8998-6e89639d12f5","sessionId":"n5ZVHLPrCYRgEyg23fX8Aw","tokenId":"9NFDQWnWHTcQ7aTKRp_rkA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:12.850Z","userId":"usr_b362779b-e1e8-4810-b019-1344cc2d38b2","sessionId":"YmH9vzVXEF9stAhspGfh4w","tokenId":"s8wOZuFr8MlKI7wPu6N1sg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:13.340Z","userId":"usr_a9e3016f-9058-4b4e-bf27-00f4366ddfd0","sessionId":"3EtxFRT3HsEbWn1PBzNzaw","tokenId":"kMylYupyhMpWmLi2ic5NDQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:13.363Z","userId":"usr_a9e3016f-9058-4b4e-bf27-00f4366ddfd0","sessionId":"WN3xfJTSG_RfMvt23ih70Q","tokenId":"dLr7RdlxQ9jgfmrkEq3Dbg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:13.374Z","userId":"usr_a9e3016f-9058-4b4e-bf27-00f4366ddfd0","sessionId":"YEWr58REBQzZ-Uyqc6kCnw","tokenId":"a1JKxmpzk4gWbVv9a6sdWA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:13.391Z","userId":"usr_a9e3016f-9058-4b4e-bf27-00f4366ddfd0","sessionId":"p9DHGycR0TnkRTyFlqULWQ","tokenId":"h2BZaF-quwg86s-3IEO4DQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:14.236Z","userId":"usr_b9a2cb6b-aa85-452b-bd27-99492fb82977","sessionId":"ii-hcUYZA5YnLGD3swvNRA","tokenId":"WKDm6ZEjz1TBzHSJveiWXg"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:56:14.241Z","userId":"usr_b362779b-e1e8-4810-b019-1344cc2d38b2","sessionId":"YmH9vzVXEF9stAhspGfh4w","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:14.716Z","userId":"usr_e80c9508-72a5-4b2b-9d58-5789866f637e","sessionId":"xHmsy5tkoI6OILp0-7Bvig","tokenId":"KkajTk6WxVE5wW7r1pmJXA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:16.444Z","userId":"usr_b2213392-fb82-42d4-93e7-81f2e35be67d","sessionId":"dxZllauMsRA8DTRcMMAHww","tokenId":"JL05O28vOd2bbeNOWBHaeg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:17.563Z","userId":"usr_c9066139-6a88-4b31-942a-0fca879cdbe9","sessionId":"knhaYMyGQXvw9gADc0984g","tokenId":"9LfNVCcAFJqXNoo_g585Hw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:18.164Z","userId":"usr_1210c236-a87e-4799-86d4-47ff22415bcf","sessionId":"RwwTHur98kBUoAaHpT6oIA","tokenId":"jwEeQnE4Effvxzh8cbs_Yg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:19.051Z","userId":"usr_b5f8918d-aded-4bd3-8d3b-625e17ccfe14","sessionId":"NAa-1D7yVbzeeWZ7KPRhag","tokenId":"VmPZu1TTKCHVUYa4KsABVA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:56:19.055Z","userId":"usr_c9066139-6a88-4b31-942a-0fca879cdbe9","sessionId":"knhaYMyGQXvw9gADc0984g","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:19.688Z","userId":"usr_42e09ed4-e403-40f4-bf35-54e4669e25ca","sessionId":"ys_j0LVGuV8sTvstKctF7g","tokenId":"i6sxwFqoyKUZYoRSQENasQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:19.713Z","userId":"usr_42e09ed4-e403-40f4-bf35-54e4669e25ca","sessionId":"GNvbhT58CP3cyaDexrig7A","tokenId":"QVr05ORV0UgJR5_ZRh132A"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:19.731Z","userId":"usr_42e09ed4-e403-40f4-bf35-54e4669e25ca","sessionId":"ys_j0LVGuV8sTvstKctF7g","reason":"logout_all"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:56:19.731Z","userId":"usr_42e09ed4-e403-40f4-bf35-54e4669e25ca","sessionId":"GNvbhT58CP3cyaDexrig7A","reason":"logout_all"}
+{"level":"security","type":"session.revoked_all","at":"2026-10-21T08:56:19.731Z","userId":"usr_42e09ed4-e403-40f4-bf35-54e4669e25ca","reason":"logout_all"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:20.512Z","userId":"usr_c6d0676d-e4d7-421d-9772-83a7b355352e","sessionId":"vE8f_PkZoF9cZ6Q5JesQnA","tokenId":"eEOnmoFa6JteNTb1YnyOkw"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:56:20.521Z","userId":"usr_c6d0676d-e4d7-421d-9772-83a7b355352e","sessionId":"vE8f_PkZoF9cZ6Q5JesQnA","tokenId":"1_fwnQT8_SZkKadIjdsr4w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:21.351Z","userId":"usr_c9cfde10-996d-44b5-85f2-b4e010037e08","sessionId":"dCbxueuiMpiEmvE1tT2Yhg","tokenId":"MvSeLtFVP9dWMAsA96pefw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:21.395Z","userId":"usr_c9cfde10-996d-44b5-85f2-b4e010037e08","sessionId":"_N3ayrZO2fyF7RTIuM0d0A","tokenId":"8j-rruidANTS7D2JqFg5og"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:22.327Z","userId":"usr_0887458a-636a-4054-b9d1-33a3d4750113","sessionId":"Cz4UtErkGTyPPf7qC_b1sw","tokenId":"D6XpRrHcy4_oN5LQrk0D4g"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:56:22.336Z","userId":"usr_0887458a-636a-4054-b9d1-33a3d4750113","sessionId":"Cz4UtErkGTyPPf7qC_b1sw","tokenId":"wyO-j2YjpbI2ZVIRmjNIMg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:24.036Z","userId":"usr_718d379c-85a7-46f1-b558-75700c626fb1","sessionId":"8xMm548jcxtywZmDCmHfCQ","tokenId":"ptWvCkPoEYCsb-FyltyMlw"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:56:24.043Z","userId":"usr_718d379c-85a7-46f1-b558-75700c626fb1","sessionId":"8xMm548jcxtywZmDCmHfCQ","tokenId":"kII4m4_w8OEezIJSGfEzLA"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:56:24.049Z","userId":"usr_718d379c-85a7-46f1-b558-75700c626fb1","sessionId":"8xMm548jcxtywZmDCmHfCQ","tokenId":"iWf4sIF6LIVlm86xhf8pQw","reason":"grace_window"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:25.767Z","userId":"usr_f76126db-aebf-4801-8b8c-469633b21e1e","sessionId":"U4PaIKwFe3ccqPhDqJa15g","tokenId":"a_9stuthQThhZ1DIiLhh2w"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:56:25.779Z","userId":"usr_f76126db-aebf-4801-8b8c-469633b21e1e","sessionId":"U4PaIKwFe3ccqPhDqJa15g","tokenId":"SikflE5uQREkRBCw8D651Q"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:27.005Z","userId":"usr_34c366ed-ff26-4eba-891c-971da9bd1ee4","sessionId":"fPLstM836abv1sy1Efp_TA","tokenId":"vcOg9qpm4c3DrhYs1WzAIQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:28.058Z","userId":"usr_34c366ed-ff26-4eba-891c-971da9bd1ee4","sessionId":"U2CkiT33DagFDnUhVXwuEg","tokenId":"-xR7uF5oTyMiHMg17olrzw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:29.023Z","userId":"usr_0eae279a-6e0f-489c-bd37-1c0e03333d63","sessionId":"9D9vMPnbO8GpDPOaomtvUg","tokenId":"Nt-zKNB2D8dQXnqqtfFCRw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:30.036Z","userId":"usr_58d79e72-994c-458b-b668-dcd5b7b54f83","sessionId":"Ud77DkE4gkZ04lmqgCpOHw","tokenId":"vc4nhJvMnzwAU4boSluaPw"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:35.517Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:35.522Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:35.527Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:36.766Z","userId":"usr_b38bae34-fe4d-4291-81db-218a65f7f02c","sessionId":"i-mg-ZQ14Y8vZd432RviXQ","tokenId":"rBqOSY-f73Nf9Cnlngoh9Q"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:41.959Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:42.994Z","userId":"usr_9ecdb953-40bb-4d2d-a075-5ef46bf12cdf","sessionId":"XFjJCQSjduiheXjbqECuCw","tokenId":"X2g2836O2zQRMUFOGP8zrw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:44.185Z","userId":"usr_5a5b8b6a-206f-4ce5-b49d-1bafe96601a1","sessionId":"YW0Lvkh9H6rNEA_aA8mU6A","tokenId":"AJT_9FuA6Ptpd7nGsmomRA"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:50.462Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:50.465Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:50.468Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:51.616Z","userId":"usr_5a5b8b6a-206f-4ce5-b49d-1bafe96601a1","sessionId":"9G1YGiZiK2dhmtDr2PQtPw","tokenId":"pr_311PxPbE5P1z3HrZ0vA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:52.464Z","userId":"usr_11bc971a-4c13-48ce-929f-7aace0cd805e","sessionId":"7sYmGEIpVO21scD9jpLSSA","tokenId":"P317Qlii5YqGR9oZzZIK6Q"}
+{"level":"security","type":"ratelimit.exceeded","at":"2026-10-21T08:56:58.121Z","ip":"127.0.0.1","reason":"login"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:56:59.086Z","userId":"usr_436b6abe-4aa1-4c4e-9bbe-b66c741e657b","sessionId":"FLf9dc24sG5YlRVpHEmdVw","tokenId":"JB14lwa-6qeZBp_GcbD7Mg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:00.248Z","userId":"usr_1c856351-0180-4a38-8c29-be168a08596c","sessionId":"AO_UO7FCx1gp8F0RLx63hg","tokenId":"l1zqmn3ALtj3PQKAiSgN4g"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:57:00.252Z","userId":"usr_1c856351-0180-4a38-8c29-be168a08596c","sessionId":"AO_UO7FCx1gp8F0RLx63hg","tokenId":"XMMsHyle8WwCGUUiczeM0A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:01.440Z","userId":"usr_5da2600d-b44e-4de7-a047-fda903d93775","sessionId":"8kpvWeaBHkxZ6mnMSlrDLA","tokenId":"LrtSAugaHALM-y4Y2krqzg"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:57:01.458Z","userId":"usr_5da2600d-b44e-4de7-a047-fda903d93775","sessionId":"8kpvWeaBHkxZ6mnMSlrDLA","tokenId":"9gCsb_egjitJq_n0r5Q_YA"}
+
+ Test Files  3 passed (3)
+      Tests  101 passed (101)
+   Start at  14:25:29
+   Duration  92.37s (tests 96%, import 2%, transform 2%)
+
+
+> @ninshorg/playground@0.1.1 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/examples/playground
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.661Z","userId":"usr_demo","sessionId":"3yrZZf-o_Z3Kg6JZytn_nA","tokenId":"N01n-D84iW2dWij6s6Adcw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.681Z","userId":"usr_demo","sessionId":"LYffB2b5L2ekhurkEvP3mQ","tokenId":"3IYW56rlBYyljy5QW6Hxyg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.692Z","userId":"usr_demo","sessionId":"b1KKbX0aegm3q_ntGQdTWw","tokenId":"RGgz3P5iW8g6Sm1CDLwOfw"}
+{"level":"security","type":"token.rejected","at":"2026-10-21T08:57:06.702Z","reason":"dpop_proof_replayed"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.711Z","userId":"usr_demo","sessionId":"a_lAp2jhSdsMYgt7x3n8eA","tokenId":"8o5QqS8IiEDjWA0KtkqNnA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.719Z","userId":"usr_demo","sessionId":"oujCdlrFLg35nEPz9fOlpw","tokenId":"NEAJengVGagjRJitzZP14g"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:06.731Z","userId":"usr_demo","sessionId":"LGFRhIAcuk77k_CPCcRb1Q","tokenId":"7AnRPh-iZBIZajPOgBbVww"}
+
+ Test Files  1 passed (1)
+      Tests  95 passed (95)
+   Start at  14:27:03
+   Duration  11.40s (tests 80%, transform 11%, import 9%)
+

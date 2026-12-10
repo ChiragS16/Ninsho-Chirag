@@ -1,0 +1,16 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Degree Yash/Ninsho/ninsho/demo/viva-showcase[39m
+
+{"level":"security","type":"session.created","at":"2026-10-21T10:04:07.633Z","userId":"usr_alice_secureshop","sessionId":"mukIIeKyzPWQYi_FNoMpuA","tokenId":"k69Ct-ETbSgtHZw8-RSbgQ"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T10:04:07.708Z","userId":"usr_alice_secureshop","sessionId":"mukIIeKyzPWQYi_FNoMpuA","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T10:04:07.744Z","userId":"usr_bob_secureshop","sessionId":"xO0KtLwfd0bRrk4ugd4FaA","tokenId":"CkHLZBEf-5r7IbhB6sKZ7g"}
+{"level":"security","type":"token.rejected","at":"2026-10-21T10:04:07.791Z","reason":"dpop_proof_replayed"}
+{"level":"security","type":"session.created","at":"2026-10-21T10:04:07.805Z","userId":"usr_bob_secureshop","sessionId":"04KxJVokXQm3YbFP07NGXA","tokenId":"2IQx1luFihgXAWJvunF1SA"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T10:04:07.840Z","userId":"usr_bob_secureshop","sessionId":"04KxJVokXQm3YbFP07NGXA","reason":"logout"}
+ [32m✓[39m src/server.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 401[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 15:34:03
+[2m   Duration [22m 4.02s[2m (transform 428ms, setup 0ms, collect 1.80s, tests 401ms, environment 1ms, prepare 681ms)[22m
+

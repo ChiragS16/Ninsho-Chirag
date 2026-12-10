@@ -1,0 +1,81 @@
+
+ RUN  v5.0.0 C:/Degree Yash/Ninsho/ninsho/packages/server
+
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:54.766Z","userId":"user_alice","sessionId":"869DaNCq_Eq-7P8djiGp6g","tokenId":"aJtUmNrwCthZU1UU5gfW-w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:54.899Z","userId":"user_alice","sessionId":"Xc-FqOTGF_sPWJ1m6D22Cg","tokenId":"2SwVSsQp3f89C-rHmpHmnw"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:57:54.906Z","userId":"user_alice","sessionId":"Xc-FqOTGF_sPWJ1m6D22Cg","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:54.945Z","userId":"user_root","sessionId":"itDLi2GjhY8ov-GpM4ajmw","tokenId":"Y1SUd8L_1ODxCKaT06D8Yg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:54.960Z","userId":"user_alice","sessionId":"_3myELEh5c54ROL7AWOinA","tokenId":"obAmV9eONc8IHoUNjRFGvw"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:54.962Z","userId":"user_alice","sessionId":"_3myELEh5c54ROL7AWOinA","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:54.999Z","userId":"user_alice","sessionId":"juEoVOYYAUUgXAxjIyaYIQ","tokenId":"8DI1-GGqH8YgKu_l0MUAtA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:55.001Z","userId":"user_alice","sessionId":"juEoVOYYAUUgXAxjIyaYIQ","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:55.010Z","userId":"user_alice","sessionId":"XTy3AFl3Y1qZB_7kLGJRKg","tokenId":"6Jxz6jsBNftBs5C_k8WNgQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:55.014Z","userId":"user_alice","sessionId":"XTy3AFl3Y1qZB_7kLGJRKg","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:55.024Z","userId":"user_alice","sessionId":"m2Lx43moNpMMpWMTOtK0xQ","tokenId":"ya4Cq5uZHERYY3I80ARBVw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:55.034Z","userId":"user_alice","sessionId":"q5wwX-az9RJmF8R-06SrzQ","tokenId":"SBVmJa9SfmBBBDPZ_HeBcA"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:57:55.036Z","userId":"user_alice","sessionId":"q5wwX-az9RJmF8R-06SrzQ","tokenId":"rwPEqd6TgTV1c8BUlZLTYA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:56.159Z","userId":"user_alice","sessionId":"q5wwX-az9RJmF8R-06SrzQ","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:56.190Z","userId":"user_alice","sessionId":"e05kt9tCzB_BYtef0zsfAA","tokenId":"L2O4zadz7Cbnm5_9Tk68sw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:56.224Z","userId":"user_alice","sessionId":"Cmmv1qF-e8WHUlEq8Oc_LQ","tokenId":"cp8vamSG9Kchiu1vlQPUiQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.258Z","userId":"user_alice","sessionId":"81CLM6uYUdEBe48PbSoeZQ","tokenId":"zps7Jbcg4gUr4AJaQz4u2A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.279Z","userId":"user_alice","sessionId":"itKznWUYWxSGA4ZByMPN4Q","tokenId":"xQyxSeuBwQYDGfH46TQo4w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.409Z","userId":"user_alice","sessionId":"3hsfng_uWNmEWkAq0tFuOw","tokenId":"D6zMKzmLVyINRk-259CzKg"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:57:57.414Z","userId":"user_alice","sessionId":"3hsfng_uWNmEWkAq0tFuOw","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.418Z","userId":"user_alice","sessionId":"BsODhgSmLTPxUfugwWlOGA","tokenId":"6knNNQAq6rppOkffCOScTw"}
+{"level":"security","type":"session.revoked","at":"2026-10-21T08:57:57.422Z","userId":"user_alice","sessionId":"BsODhgSmLTPxUfugwWlOGA","reason":"logout"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.427Z","userId":"user_root","sessionId":"AKOJC0wWNie-k7LGtKIfFA","tokenId":"BdPkZivDOj9lFObMFToGjA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.443Z","userId":"user_alice","sessionId":"SxB8IDCPY014eW_Wlbr-DA","tokenId":"8BELifw1wSLB_E6z3o57sQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.446Z","userId":"user_alice","sessionId":"SxB8IDCPY014eW_Wlbr-DA","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.457Z","userId":"user_alice","sessionId":"fNzUY_XP-3_wu9I-wUlkqA","tokenId":"Jc4rNCJUkeBs9GmGxlL8mQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.459Z","userId":"user_alice","sessionId":"fNzUY_XP-3_wu9I-wUlkqA","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.462Z","userId":"user_alice","sessionId":"3F9HToN-lv06YE6SklDGxA","tokenId":"QvcWt8Ap1UWxX72HMk6Fvw"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.480Z","userId":"user_alice","sessionId":"3F9HToN-lv06YE6SklDGxA","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.482Z","userId":"user_alice","sessionId":"OlK2OOAcW6GLBwZP-br9Dg","tokenId":"WWCN505Yyo1JAojpDma68w"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.483Z","userId":"user_alice","sessionId":"U3hP7LiL99iRnBJU8TjIHQ","tokenId":"41gnN3nM99XIggAGqSQcMg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.487Z","userId":"user_alice","sessionId":"2cPWsFs6K4Y1baawv1cLtw","tokenId":"CkBd3_QGCvjG1f1RgOThoQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.490Z","userId":"user_alice","sessionId":"2cPWsFs6K4Y1baawv1cLtw","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.491Z","userId":"user_alice","sessionId":"3CcHspC3KnDwiJ_BrfHRtw","tokenId":"vtvOyfdAVPWIPX9hVIHDDQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.494Z","userId":"user_alice","sessionId":"3CcHspC3KnDwiJ_BrfHRtw","reason":"ownership could not be determined"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.495Z","userId":"user_alice","sessionId":"X8zOMM6Vm0WfLx0XOHAYNg","tokenId":"AHxGxXyXcGxemTttGatrLQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.502Z","userId":"user_alice","sessionId":"o2Us0aODBmMeRPxCFikRXQ","tokenId":"xjcjGuXxWkn1X5imSs82Tg"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.506Z","userId":"user_alice","sessionId":"CJY2tm-jeCNszpHgswLtlg","tokenId":"ADD_WkDSzA557DhHufOLVg"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:57:57.508Z","userId":"user_alice","sessionId":"CJY2tm-jeCNszpHgswLtlg","tokenId":"pwsOeR3Ci6NkA0ZKvEwW8A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.513Z","userId":"user_root","sessionId":"FYcfKgGadpIuSbbxttB58g","tokenId":"hntYRoOOdavk7tpx8zbM6Q"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.530Z","userId":"user_alice","sessionId":"0XEYoJ6lwGcDz5RnGWhhDA","tokenId":"ExhtMboY4VIJhqhnyLk-XA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.542Z","userId":"user_alice","sessionId":"0XEYoJ6lwGcDz5RnGWhhDA","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.552Z","userId":"user_alice","sessionId":"Ul8i-mxiXqc_avv55v7xxw","tokenId":"bEd7CaR4nYqTWmLX2iVWBQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.561Z","userId":"user_alice","sessionId":"Ul8i-mxiXqc_avv55v7xxw","reason":"requires one of scope: orders:write"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.569Z","userId":"user_alice","sessionId":"No6zZVobCIq0f3hYPNVOWQ","tokenId":"KBCTdE3a9HzrlkeRguy5CQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.584Z","userId":"user_alice","sessionId":"No6zZVobCIq0f3hYPNVOWQ","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.590Z","userId":"user_alice","sessionId":"AAG0ZZzG2nYDUMqNUichCg","tokenId":"-lNNbXYVoOpGPB1YvvDVvg"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.615Z","userId":"user_alice","sessionId":"AAG0ZZzG2nYDUMqNUichCg","reason":"caller does not own the requested resource"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.623Z","userId":"user_alice","sessionId":"VJiOuYqLpQLYAimYD4ugcg","tokenId":"KMP_v183-Ywa_PTdqzbVag"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:57.629Z","userId":"user_alice","sessionId":"VJiOuYqLpQLYAimYD4ugcg","reason":"ownership could not be determined"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:57.634Z","userId":"user_alice","sessionId":"xgNRBKUynyupWBK1O_iboQ","tokenId":"KA9VT2fRBz1KDWAWon2CDA"}
+{"level":"security","type":"session.refreshed","at":"2026-10-21T08:57:57.637Z","userId":"user_alice","sessionId":"xgNRBKUynyupWBK1O_iboQ","tokenId":"RkqKwnD6oCRP3XhjdOAVrQ"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:58.620Z","userId":"user_alice","sessionId":"CJY2tm-jeCNszpHgswLtlg","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.622Z","userId":"user_root","sessionId":"GbeTJVyuE45FyV-AU4oAGg","tokenId":"Ic0XEUJW-xBwnJPNJ1J_nw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.623Z","userId":"user_alice","sessionId":"2WZTW8gFbMeEOsjRAtlh3w","tokenId":"rP-9WrEJ1zKsnpGHJk7AOA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:58.624Z","userId":"user_alice","sessionId":"2WZTW8gFbMeEOsjRAtlh3w","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.625Z","userId":"user_alice","sessionId":"4yQb264k6pYjNp4VRBv7kg","tokenId":"kWxlvupiUqOufxjH29LgTw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.631Z","userId":"user_alice","sessionId":"sKail6r4N7HAjeOnW-jN8Q","tokenId":"ZeaBuHL1DLbIwo4xaWgS3A"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.650Z","userId":"user_alice","sessionId":"bykOx_9cGWoLuZrNEG7NZQ","tokenId":"Dy3kk7gSrmwmeRrZbstuEQ"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.673Z","userId":"user_alice","sessionId":"J4qDc9u8_o8IaeDxZQW67Q","tokenId":"627ezTJilS6WIlLSTXzxBA"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:58.749Z","userId":"user_alice","sessionId":"xgNRBKUynyupWBK1O_iboQ","reason":"authentication is 1s old, needs to be under 1s"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.757Z","userId":"user_alice","sessionId":"8Eu05gvi812mSyDG59O0IQ","tokenId":"0qCok_77MjofYQID_8a5hA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.772Z","userId":"user_root","sessionId":"PVFh0hSF2wLcKmMbRBw0WA","tokenId":"ckUOaTz8fGv6gQhsVJWoxA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.788Z","userId":"user_alice","sessionId":"vQF9c0QbBxYZNkiJacNbxQ","tokenId":"DzGPy8Af76SDsibyTIIj6Q"}
+{"level":"security","type":"authz.denied","at":"2026-10-21T08:57:58.794Z","userId":"user_alice","sessionId":"vQF9c0QbBxYZNkiJacNbxQ","reason":"requires one of role: admin"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.812Z","userId":"user_alice","sessionId":"XJ0HYP3snftODWrWZJIOrw","tokenId":"4DaR-FRcjq9FOBHouo-bwA"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.843Z","userId":"user_alice","sessionId":"BWUQg6qnN3uFoG2J8Sro6A","tokenId":"v4J5MBYQ-OAcf1jCW2i4hw"}
+{"level":"security","type":"session.created","at":"2026-10-21T08:57:58.874Z","userId":"user_alice","sessionId":"hOxxyXmVYmjO2G20_g-rXA","tokenId":"zHcu9EacbcmvysDMbfLjLw"}
+{"level":"error","message":"ninsho: audit sink threw; security events are being dropped","reason":"log pipeline down","at":"2026-10-21T08:58:09.727Z"}
+
+ Test Files  27 passed (27)
+      Tests  1117 passed (1117)
+   Start at  14:27:30
+   Duration  50.48s (tests 91%, import 6%, transform 3%)
+
+    Isolate  27 workers spawned · ~453ms startup each (spawn + environment, per file)
+             at least ~3.62s faster with isolate: false — reuses workers across files instead of one per file
+

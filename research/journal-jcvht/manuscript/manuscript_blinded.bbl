@@ -1,0 +1,430 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{29}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Jones and Hardt}{2012}]{rfc6750}
+\begin{botherref}
+\oauthor{\bsnm{Jones}, \binits{M.}},
+\oauthor{\bsnm{Hardt}, \binits{D.}}:
+The {OAuth} 2.0 Authorization Framework: Bearer Token Usage.
+RFC 6750, Internet Engineering Task Force
+(2012).
+\doiurl{10.17487/RFC6750}
+\end{botherref}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Jones et~al.}{2015}]{rfc7519}
+\begin{botherref}
+\oauthor{\bsnm{Jones}, \binits{M.}},
+\oauthor{\bsnm{Bradley}, \binits{J.}},
+\oauthor{\bsnm{Sakimura}, \binits{N.}}:
+{JSON} Web Token ({JWT}).
+RFC 7519, Internet Engineering Task Force
+(2015).
+\doiurl{10.17487/RFC7519}
+\end{botherref}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Lodderstedt et~al.}{2013}]{rfc7009}
+\begin{botherref}
+\oauthor{\bsnm{Lodderstedt}, \binits{T.}},
+\oauthor{\bsnm{Dronia}, \binits{S.}},
+\oauthor{\bsnm{Scurtescu}, \binits{M.}}:
+{OAuth} 2.0 Token Revocation.
+RFC 7009, Internet Engineering Task Force
+(2013).
+\doiurl{10.17487/RFC7009}
+\end{botherref}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Richer}{2015}]{rfc7662}
+\begin{botherref}
+\oauthor{\bsnm{Richer}, \binits{J.}}:
+{OAuth} 2.0 Token Introspection.
+RFC 7662, Internet Engineering Task Force
+(2015).
+\doiurl{10.17487/RFC7662}
+\end{botherref}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Lodderstedt et~al.}{2025}]{rfc9700}
+\begin{botherref}
+\oauthor{\bsnm{Lodderstedt}, \binits{T.}},
+\oauthor{\bsnm{Bradley}, \binits{J.}},
+\oauthor{\bsnm{Labunets}, \binits{A.}},
+\oauthor{\bsnm{Fett}, \binits{D.}}:
+Best Current Practice for {OAuth} 2.0 Security.
+RFC 9700 (BCP 240), Internet Engineering Task Force
+(2025).
+\doiurl{10.17487/RFC9700}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Fett et~al.}{2023}]{rfc9449}
+\begin{botherref}
+\oauthor{\bsnm{Fett}, \binits{D.}},
+\oauthor{\bsnm{Campbell}, \binits{B.}},
+\oauthor{\bsnm{Bradley}, \binits{J.}},
+\oauthor{\bsnm{Lodderstedt}, \binits{T.}},
+\oauthor{\bsnm{Jones}, \binits{M.}},
+\oauthor{\bsnm{Waite}, \binits{D.}}:
+{OAuth} 2.0 Demonstrating Proof of Possession ({DPoP}).
+RFC 9449, Internet Engineering Task Force
+(2023).
+\doiurl{10.17487/RFC9449}
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Ghasemisharif
+  et~al.}{2018}]{ghasemisharif2018}
+\begin{bchapter}
+\bauthor{\bsnm{Ghasemisharif}, \binits{M.}},
+\bauthor{\bsnm{Ramesh}, \binits{A.}},
+\bauthor{\bsnm{Checkoway}, \binits{S.}},
+\bauthor{\bsnm{Kanich}, \binits{C.}},
+\bauthor{\bsnm{Polakis}, \binits{J.}}:
+\bctitle{O single sign-off, where art thou? {An} empirical analysis of single
+  sign-on account hijacking and session management on the web}.
+In: \bbtitle{27th USENIX Security Symposium},
+\bconflocation{Baltimore, MD},
+pp. \bfpage{1475}--\blpage{1492}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Sivakorn et~al.}{2016}]{sivakorn2016}
+\begin{bchapter}
+\bauthor{\bsnm{Sivakorn}, \binits{S.}},
+\bauthor{\bsnm{Polakis}, \binits{I.}},
+\bauthor{\bsnm{Keromytis}, \binits{A.D.}}:
+\bctitle{The cracked cookie jar: {HTTP} cookie hijacking and the exposure of
+  private information}.
+In: \bbtitle{2016 IEEE Symposium on Security and Privacy},
+pp. \bfpage{724}--\blpage{742}
+(\byear{2016}).
+\doiurl{10.1109/SP.2016.49}
+\end{bchapter}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Yang et~al.}{2026}]{yang2026}
+\begin{bchapter}
+\bauthor{\bsnm{Yang}, \binits{J.}},
+\bauthor{\bsnm{Wang}, \binits{E.}},
+\bauthor{\bsnm{Chen}, \binits{J.}},
+\bauthor{\bsnm{Wang}, \binits{Q.}},
+\bauthor{\bsnm{Zhang}, \binits{Y.}},
+\bauthor{\bsnm{Duan}, \binits{H.}},
+\bauthor{\bsnm{Xie}, \binits{W.}},
+\bauthor{\bsnm{Wang}, \binits{B.}}:
+\bctitle{Token time bomb: evaluating {JWT} implementations for vulnerability
+  discovery}.
+In: \bbtitle{Proceedings 2026 Network and Distributed System Security
+  Symposium}
+(\byear{2026}).
+\doiurl{10.14722/ndss.2026.240697}
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Sheffer et~al.}{2020}]{rfc8725}
+\begin{botherref}
+\oauthor{\bsnm{Sheffer}, \binits{Y.}},
+\oauthor{\bsnm{Hardt}, \binits{D.}},
+\oauthor{\bsnm{Jones}, \binits{M.}}:
+{JSON} Web Token Best Current Practices.
+RFC 8725 (BCP 225), Internet Engineering Task Force
+(2020).
+\doiurl{10.17487/RFC8725}
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Josefsson and Liusvaara}{2017}]{rfc8032}
+\begin{botherref}
+\oauthor{\bsnm{Josefsson}, \binits{S.}},
+\oauthor{\bsnm{Liusvaara}, \binits{I.}}:
+Edwards-Curve Digital Signature Algorithm ({EdDSA}).
+RFC 8032, Internet Engineering Task Force
+(2017).
+\doiurl{10.17487/RFC8032}
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{{PASETO Standard}}{2021}]{pasetov4}
+\begin{botherref}
+\oauthor{\bsnm{{PASETO Standard}}}:
+{PASETO} Version 4 Specification.
+paseto-spec repository
+(2021).
+\url{https://github.com/paseto-standard/paseto-spec}
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Hardt}{2012}]{rfc6749}
+\begin{botherref}
+\oauthor{\bsnm{Hardt}, \binits{D.}}:
+The {OAuth} 2.0 Authorization Framework.
+RFC 6749, Internet Engineering Task Force
+(2012).
+\doiurl{10.17487/RFC6749}
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Fett et~al.}{2016}]{fett2016}
+\begin{bchapter}
+\bauthor{\bsnm{Fett}, \binits{D.}},
+\bauthor{\bsnm{K{\"u}sters}, \binits{R.}},
+\bauthor{\bsnm{Schmitz}, \binits{G.}}:
+\bctitle{A comprehensive formal security analysis of {OAuth} 2.0}.
+In: \bbtitle{Proceedings of the 2016 ACM SIGSAC Conference on Computer and
+  Communications Security},
+pp. \bfpage{1204}--\blpage{1215}
+(\byear{2016}).
+\doiurl{10.1145/2976749.2978385}
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Fett et~al.}{2019}]{fett2019}
+\begin{bchapter}
+\bauthor{\bsnm{Fett}, \binits{D.}},
+\bauthor{\bsnm{Hosseyni}, \binits{P.}},
+\bauthor{\bsnm{K{\"u}sters}, \binits{R.}}:
+\bctitle{An extensive formal security analysis of the {OpenID}
+  {Financial-grade} {API}}.
+In: \bbtitle{2019 IEEE Symposium on Security and Privacy},
+pp. \bfpage{453}--\blpage{471}
+(\byear{2019}).
+\doiurl{10.1109/SP.2019.00067}
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Jones and Sakimura}{2015}]{rfc7638}
+\begin{botherref}
+\oauthor{\bsnm{Jones}, \binits{M.}},
+\oauthor{\bsnm{Sakimura}, \binits{N.}}:
+{JSON} Web Key ({JWK}) Thumbprint.
+RFC 7638, Internet Engineering Task Force
+(2015).
+\doiurl{10.17487/RFC7638}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Calzavara et~al.}{2017}]{calzavara2017}
+\begin{barticle}
+\bauthor{\bsnm{Calzavara}, \binits{S.}},
+\bauthor{\bsnm{Focardi}, \binits{R.}},
+\bauthor{\bsnm{Squarcina}, \binits{M.}},
+\bauthor{\bsnm{Tempesta}, \binits{M.}}:
+\batitle{Surviving the web: a journey into web session security}.
+\bjtitle{ACM Computing Surveys}
+\bvolume{50}(\bissue{1}),
+\bfpage{1}--\blpage{34}
+(\byear{2017})
+\doiurl{10.1145/3038923}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Squarcina et~al.}{2023}]{squarcina2023}
+\begin{bchapter}
+\bauthor{\bsnm{Squarcina}, \binits{M.}},
+\bauthor{\bsnm{Ad{\~a}o}, \binits{P.}},
+\bauthor{\bsnm{Veronese}, \binits{L.}},
+\bauthor{\bsnm{Maffei}, \binits{M.}}:
+\bctitle{Cookie crumbles: breaking and fixing web session integrity}.
+In: \bbtitle{32nd USENIX Security Symposium},
+\bconflocation{Anaheim, CA},
+pp. \bfpage{5539}--\blpage{5556}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{{OWASP Foundation}}{2023}]{owaspapi2023}
+\begin{botherref}
+\oauthor{\bsnm{{OWASP Foundation}}}:
+{OWASP} Top 10 {API} Security Risks -- 2023
+(2023).
+\url{https://owasp.org/API-Security/editions/2023/en/0x11-t10/}
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{{World Wide Web Consortium}}{2026}]{webauthn3}
+\begin{botherref}
+\oauthor{\bsnm{{World Wide Web Consortium}}}:
+Web Authentication: An {API} for Accessing Public Key Credentials -- {Level} 3.
+W3C Recommendation
+(2026).
+\url{https://www.w3.org/TR/webauthn-3/}
+\end{botherref}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Bonneau et~al.}{2012}]{bonneau2012}
+\begin{bchapter}
+\bauthor{\bsnm{Bonneau}, \binits{J.}},
+\bauthor{\bsnm{Herley}, \binits{C.}},
+\bauthor{\bsnm{Oorschot}, \binits{P.C.}},
+\bauthor{\bsnm{Stajano}, \binits{F.}}:
+\bctitle{The quest to replace passwords: a framework for comparative evaluation
+  of web authentication schemes}.
+In: \bbtitle{2012 IEEE Symposium on Security and Privacy},
+pp. \bfpage{553}--\blpage{567}
+(\byear{2012}).
+\doiurl{10.1109/SP.2012.44}
+\end{bchapter}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Lassak et~al.}{2024}]{lassak2024}
+\begin{bchapter}
+\bauthor{\bsnm{Lassak}, \binits{L.}},
+\bauthor{\bsnm{Pan}, \binits{E.}},
+\bauthor{\bsnm{Ur}, \binits{B.}},
+\bauthor{\bsnm{Golla}, \binits{M.}}:
+\bctitle{Why aren't we using passkeys? {Obstacles} companies face deploying
+  {FIDO2} passwordless authentication}.
+In: \bbtitle{33rd USENIX Security Symposium},
+pp. \bfpage{7231}--\blpage{7248}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{{Express.js
+  contributors}}{2026}]{expresssession}
+\begin{botherref}
+\oauthor{\bsnm{{Express.js contributors}}}:
+express-session: simple session middleware for {Express}.
+Project documentation, accessed 5 November 2026
+(2026).
+\url{https://github.com/expressjs/session}
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{{Auth.js contributors}}{2026}]{authjs}
+\begin{botherref}
+\oauthor{\bsnm{{Auth.js contributors}}}:
+Session strategies.
+Auth.js documentation, accessed 5 November 2026
+(2026).
+\url{https://authjs.dev/concepts/session-strategies}
+\end{botherref}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{{Better Auth contributors}}{2026}]{betterauth}
+\begin{botherref}
+\oauthor{\bsnm{{Better Auth contributors}}}:
+Session management.
+Better Auth documentation, accessed 5 November 2026
+(2026).
+\url{https://www.better-auth.com/docs/concepts/session-management}
+\end{botherref}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Skokan}{2026}]{oidcprovider}
+\begin{botherref}
+\oauthor{\bsnm{Skokan}, \binits{F.}}:
+oidc-provider: {OAuth} 2.0 authorization server implementation for {Node}.js.
+Project documentation, accessed 5 November 2026
+(2026).
+\url{https://github.com/panva/node-oidc-provider}
+\end{botherref}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{{SimpleWebAuthn
+  contributors}}{2026}]{simplewebauthn}
+\begin{botherref}
+\oauthor{\bsnm{{SimpleWebAuthn contributors}}}:
+@simplewebauthn/server.
+Project documentation, accessed 5 November 2026
+(2026).
+\url{https://simplewebauthn.dev/docs/packages/server}
+\end{botherref}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Skokan}{2026}]{jose}
+\begin{botherref}
+\oauthor{\bsnm{Skokan}, \binits{F.}}:
+jose: {JWA}, {JWS}, {JWE}, {JWT}, {JWK}, {JWKS} for {Node}.js and other
+  runtimes.
+Software library, version 5.10.0
+(2026).
+\url{https://github.com/panva/jose}
+\end{botherref}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{{Redis Ltd.}}{2026}]{redispersistence}
+\begin{botherref}
+\oauthor{\bsnm{{Redis Ltd.}}}:
+Redis persistence.
+Redis documentation
+(2026).
+\url{https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/}
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

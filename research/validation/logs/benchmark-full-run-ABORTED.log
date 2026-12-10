@@ -1,0 +1,47 @@
+run directory: C:\Degree Yash\Ninsho\ninsho\research\validation\benchmarks\results\2026-10-21T08-36-31-415Z-6f82026-full
+[verify-cost] trial 1 verify.ninsho-paseto.no-revocation   p50=0.733ms p99=34.909ms
+[verify-cost] trial 1 store.ninsho.exists                  p50=2.171ms p99=31.524ms
+[verify-cost] trial 1 verify.jwt-stateless                 p50=0.676ms p99=13.120ms
+[verify-cost] trial 1 verify.jwt-redis.redis               p50=9.083ms p99=60.774ms
+[verify-cost] trial 1 verify.ninsho-opaque.memory          p50=0.040ms p99=0.907ms
+[verify-cost] trial 1 verify.ninsho-paseto.redis           p50=2.904ms p99=30.746ms
+[verify-cost] trial 1 store.ioredis.get                    p50=1.480ms p99=12.887ms
+[verify-cost] trial 1 store.ioredis.exists                 p50=2.208ms p99=29.043ms
+[verify-cost] trial 1 store.ninsho.get                     p50=3.007ms p99=37.714ms
+[verify-cost] trial 1 verify.ninsho-opaque.redis           p50=1.932ms p99=31.284ms
+[verify-cost] trial 2 verify.ninsho-paseto.no-revocation   p50=0.397ms p99=1.222ms
+[verify-cost] trial 2 store.ioredis.exists                 p50=1.465ms p99=14.450ms
+[verify-cost] trial 2 verify.ninsho-opaque.memory          p50=0.008ms p99=0.107ms
+[verify-cost] trial 2 store.ninsho.get                     p50=1.241ms p99=4.941ms
+[verify-cost] trial 2 verify.ninsho-paseto.redis           p50=2.007ms p99=10.852ms
+[verify-cost] trial 2 verify.jwt-stateless                 p50=0.486ms p99=1.384ms
+[verify-cost] trial 2 store.ioredis.get                    p50=1.383ms p99=9.959ms
+[verify-cost] trial 2 verify.jwt-redis.redis               p50=2.169ms p99=18.449ms
+[verify-cost] trial 2 store.ninsho.exists                  p50=1.534ms p99=23.185ms
+[verify-cost] trial 2 verify.ninsho-opaque.redis           p50=1.915ms p99=21.938ms
+[verify-cost] trial 3 verify.ninsho-paseto.redis           p50=2.133ms p99=26.754ms
+[verify-cost] trial 3 store.ioredis.get                    p50=1.358ms p99=9.770ms
+[verify-cost] trial 3 verify.ninsho-paseto.no-revocation   p50=0.472ms p99=6.852ms
+[verify-cost] trial 3 verify.jwt-stateless                 p50=0.595ms p99=6.217ms
+[verify-cost] trial 3 store.ninsho.get                     p50=1.715ms p99=14.784ms
+[verify-cost] trial 3 verify.jwt-redis.redis               p50=2.757ms p99=35.121ms
+[verify-cost] trial 3 store.ioredis.exists                 p50=1.558ms p99=14.649ms
+[verify-cost] trial 3 verify.ninsho-opaque.memory          p50=0.010ms p99=0.043ms
+[verify-cost] trial 3 store.ninsho.exists                  p50=1.546ms p99=12.640ms
+file:///C:/Degree%20Yash/Ninsho/ninsho/packages/server/dist/index.js:524
+      throw new TokenInvalidError("no record for presented token");
+            ^
+
+TokenInvalidError: Invalid authentication credentials
+    at OpaqueEngine.verify (file:///C:/Degree%20Yash/Ninsho/ninsho/packages/server/dist/index.js:524:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async timeOp (file:///C:/Degree%20Yash/Ninsho/ninsho/research/validation/benchmarks/verify-cost.mjs:67:5)
+    at async runVerifyCost (file:///C:/Degree%20Yash/Ninsho/ninsho/research/validation/benchmarks/verify-cost.mjs:85:23)
+    at async file:///C:/Degree%20Yash/Ninsho/ninsho/research/validation/benchmarks/run.mjs:48:29 {
+  detail: 'no record for presented token',
+  code: 'TOKEN_INVALID',
+  status: 401
+}
+
+Node.js v22.13.1
+exit=1

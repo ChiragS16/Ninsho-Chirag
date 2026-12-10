@@ -1,0 +1,364 @@
+%% Blinded manuscript for double-anonymous review.
+%% Journal of Computer Virology and Hacking Techniques (Springer Nature).
+%% Springer Nature LaTeX template, two-column ([iicol]) option, numbered references.
+%% No author names, affiliations, acknowledgements, funding, competing-interest,
+%% ethics or contribution statements: these are entered in the submission system.
+%% No repository URL, package name or project name of the evaluated software.
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\graphicspath{{figures/}}
+
+% Markers. Remove every marker before submission.
+% \AIR: information only the authors can supply.
+% \ACR: drafted text that the authors must check, revise and approve.
+\newcommand{\AIR}[1]{\textcolor{red}{\textbf{[AUTHOR INPUT REQUIRED:} #1\textbf{]}}}
+\newcommand{\ACR}{\textcolor{red}{\textbf{[AUTHOR CONFIRMATION REQUIRED]}}~}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Revocation under failure]{Revocation under failure: an attack-driven evaluation of session revocation, refresh-token reuse detection and proof-of-possession in a Node.js session-management SDK}
+
+\abstract{Server-side session revocation is often treated as solved once a verifier consults shared state, yet its guarantees depend on the ordering of store operations, on concurrency, and on what the store retains after a fault. This paper evaluates those guarantees in an open-source TypeScript session-management SDK for Node.js that issues opaque access tokens by default, rotates single-use refresh tokens with family-wide reuse detection, optionally issues Platform-Agnostic Security Tokens (PASETO) version 4 public tokens checked against a deny-list, and optionally binds tokens to a client key through Demonstrating Proof of Possession (DPoP). The evaluation combines an automated suite of more than two thousand tests run against a real Redis instance, seven fault-injection scenarios with disposable Redis containers, browser regressions on three engines, a probe-driven security assessment, and an exploratory benchmark that compares only configurations offering the same revocation guarantee. Store data loss and snapshot rollback left opaque sessions failing closed but re-validated previously revoked PASETO tokens until expiry. The assessment confirmed ten defects that the passing suite had not exposed, including a revocation bypass under a non-default clock tolerance and an identity confusion in passkey sign-in. In one single-machine benchmark, the store round trip, rather than the token format, accounted for most of the measured verification time. The results characterise conditions under which revocation holds or fails; they are not a proof of security.}
+
+\keywords{session revocation, refresh token rotation, proof of possession, token replay, fault injection, web authentication}
+
+\maketitle
+
+%% ===================================================================
+\section{Introduction}\label{sec:intro}
+
+A credential that cannot be withdrawn remains useful to whoever obtains it. Bearer tokens make this concrete: any party presenting one is treated as its legitimate holder~\cite{rfc6750}. Self-contained tokens such as JSON Web Tokens (JWT)~\cite{rfc7519} add a second difficulty, because a verifier that does not consult shared state accepts a token until it expires regardless of logout. Standards therefore define revocation and introspection endpoints~\cite{rfc7009,rfc7662}, rotation of refresh tokens with reuse detection~\cite{rfc9700}, and sender-constrained tokens~\cite{rfc9449}. Measurement studies show that the gap between specification and deployment remains wide: session management after account compromise was found to offer users little means of recovery across a large set of single sign-on deployments~\cite{ghasemisharif2018}, cookie hijacking exposed private data on major services~\cite{sivakorn2016}, and a 2026 study of 43 JWT implementations reported vulnerabilities that received 20 CVE identifiers~\cite{yang2026}.
+
+Once a verifier does consult shared state, revocation is usually regarded as solved. This paper examines that assumption in a concrete implementation. Revocation is a sequence of store operations rather than a single one; it races with issuance and rotation; and it inherits the durability of the store. An attacker who can time a request, replay a consumed refresh token, or benefit from a store fault may obtain a credential that the operator believes withdrawn.
+
+The object of study is an open-source TypeScript software development kit (SDK), referred to here as \emph{the SDK}, that manages the session lifecycle in Node.js services after the host application has established identity. It was chosen because its default design treats revocation as the organising constraint and because recorded evidence for it is available. The paper does not claim that the SDK introduces new primitives: opaque reference tokens, refresh rotation, deny-lists and DPoP are all prior art.
+
+The paper addresses three research questions:
+\begin{itemize}
+\item \textbf{RQ1.} How do store outage, data loss and snapshot rollback affect the revocation guarantees of opaque-token and signed-token (PASETO with deny-list) strategies?
+\item \textbf{RQ2.} Which attacks against refresh-token rotation, revocation, proof-of-possession binding and authorization does the implementation resist, and which defects survive a large passing test suite?
+\item \textbf{RQ3.} Among configurations that provide the same revocation guarantee, what does enforcement cost per request in a measured environment?
+\end{itemize}
+
+The contributions are an attacker-oriented description of the ordering decisions in rotation and revocation (Section~\ref{sec:design}); a fault-injection characterisation of revocation under store failure for two token strategies (Section~\ref{sec:res-store}); a probe-driven assessment whose confirmed findings each have a reproduction script (Section~\ref{sec:res-assess}); and an equal-guarantee benchmark harness with a security preflight (Section~\ref{sec:res-perf}).
+
+%% ===================================================================
+\section{Background and related work}\label{sec:related}
+
+\subsection{Reference and self-contained tokens}
+An opaque token is a random reference whose meaning resides on the server; deleting the record revokes it. A JWT carries signed claims that any holder of the verification key can check without contacting the issuer~\cite{rfc7519}. RFC~8725 records implementation pitfalls of the latter, including algorithm confusion~\cite{rfc8725}, and Yang et al.\ demonstrated authentication bypass and denial of service across multiple JWT libraries~\cite{yang2026}. PASETO version~4 fixes the signature algorithm to Ed25519~\cite{rfc8032} in the version prefix and authenticates header, payload, footer and an implicit assertion through pre-authentication encoding, removing the negotiable algorithm header~\cite{pasetov4}. PASETO \texttt{v4.public} tokens are signed, not encrypted; their payload is readable by the holder.
+
+Neither signed format provides revocation by itself. OAuth defines revocation~\cite{rfc7009} and introspection~\cite{rfc7662} endpoints, which re-introduce a server-side lookup. A system that verifies a signature and also checks a deny-list therefore pays a store round trip comparable to that of an opaque-token lookup; Section~\ref{sec:res-perf} measures this.
+
+\subsection{Refresh-token rotation and reuse detection}
+The OAuth 2.0 security best current practice requires that refresh tokens for public clients be sender-constrained or rotated, and that presentation of an already-rotated token invalidate the active one, because the server cannot tell which of the two holders is the attacker~\cite{rfc9700,rfc6749}. Correct implementation requires an atomic consume and a policy for legitimate concurrency, such as two browser tabs refreshing at once. Formal analyses of OAuth 2.0 and of the OpenID Financial-grade API identified attacks arising from the interaction of protocol steps~\cite{fett2016,fett2019}; the present work examines interactions at the level of store operations inside one implementation.
+
+\subsection{Sender-constrained tokens}
+DPoP binds a token to a client-held key: each request carries a signed proof covering the HTTP method, target URI, a unique identifier, the issue time and, when an access token is presented, a hash of that token~\cite{rfc9449}. The token records the key's thumbprint~\cite{rfc7638}. The specification recommends tracking proof identifiers to limit replay within the acceptance window and defines an optional server-nonce mechanism. DPoP limits what an attacker who copies a credential can do; it does not prevent script running in the legitimate page from asking the browser to sign.
+
+\subsection{Web sessions, authorization and passkeys}
+Calzavara et al.\ survey web session attacks and defences~\cite{calzavara2017}; Squarcina et al.\ show that session integrity can be broken despite modern cookie protections~\cite{squarcina2023}. Broken object-level authorization, in which a valid identity requests another user's object, leads the OWASP API Security Top~10~\cite{owaspapi2023}. WebAuthn~\cite{webauthn3} replaces remembered secrets with authenticator-held keys; Bonneau et al.\ found no scheme dominating passwords on all criteria~\cite{bonneau2012}, and Lassak et al.\ document organisational obstacles to deploying passkeys~\cite{lassak2024}.
+
+\subsection{Existing session and token components}
+Table~\ref{tab:compare} summarises documented capabilities of widely used Node.js components that address parts of the same problem. It records only what each project's documentation states; a blank entry means that the capability was not established from the documentation consulted, not that it is absent. The Express session middleware keeps session data on the server, exposes session destruction and regeneration, and supports pluggable stores including Redis, while warning that its default in-memory store is unsuitable for production~\cite{expresssession}. Auth.js documents both a JWT strategy, for which it states that a token cannot be expired before its encoded expiry without a server-side blocklist, and a database strategy whose records can be modified server-side~\cite{authjs}. Better Auth stores sessions server-side, provides revocation of one, other or all sessions, supports secondary storage such as Redis, and notes that with its cookie cache enabled a revoked session may remain usable until the cached cookie expires~\cite{betterauth}. The oidc-provider authorization server lists support for token revocation, token introspection, DPoP and mutual-TLS certificate-bound tokens~\cite{oidcprovider}. SimpleWebAuthn verifies WebAuthn registration and authentication, including the same seven attestation formats, and leaves session handling to the application~\cite{simplewebauthn}.
+
+\begin{table*}[t]
+\caption{Documented capabilities of related Node.js components (documentation consulted 5 November 2026). D: default; C: available through configuration or an explicit call; P: provided by a separate package or plugin; --: not established from the documentation consulted}\label{tab:compare}
+\footnotesize
+\begin{tabular}{@{}p{0.19\textwidth}p{0.16\textwidth}p{0.14\textwidth}p{0.10\textwidth}p{0.10\textwidth}p{0.15\textwidth}@{}}
+\toprule
+Component & Server-side session or revocation & Refresh rotation with reuse detection & DPoP binding & WebAuthn & Notes \\
+\midrule
+Express session middleware~\cite{expresssession} & D (server store; destroy) & -- & -- & -- & Redis via store package (P) \\
+Auth.js, JWT strategy~\cite{authjs} & -- (blocklist needed) & -- & -- & -- & Default without database \\
+Auth.js, database strategy~\cite{authjs} & C (record deletion) & -- & -- & -- & \\
+Better Auth~\cite{betterauth} & D (revoke one/other/all) & -- & -- & -- & Cookie cache can delay revocation \\
+oidc-provider~\cite{oidcprovider} & C (RFC 7009, RFC 7662) & -- & C & -- & Authorization server, not a session library \\
+SimpleWebAuthn~\cite{simplewebauthn} & -- & -- & -- & D & Verification only \\
+Evaluated SDK & D (record deletion) & D & C & P & This paper \\
+\botrule
+\end{tabular}
+\end{table*}
+
+The SDK is therefore not unique in offering server-side revocation, DPoP or WebAuthn verification. This paper does not rank these components. Its claim is narrower: it reports how one composition of these mechanisms behaves under concurrency, adversarial replay and store failure, including defects found in it. \AIR{Add or correct comparators after checking current documentation; refresh-token rotation in oidc-provider could not be confirmed from the pages fetched.}
+
+%% ===================================================================
+\section{Threat model and security properties}\label{sec:threat}
+
+The host application authenticates users itself and calls the SDK to create a session. The SDK then issues, verifies, rotates and revokes credentials and evaluates authorization guards. The adversary may obtain a copy of an access or refresh token (from logs, a proxy, a compromised device or network capture), replay requests or DPoP proofs, issue concurrent requests timed against logout or rotation, request objects belonging to other users with its own valid identity, and benefit from store faults that it does not cause. The adversary does not hold the server's signing keys, cannot write to the store directly, and, for the DPoP properties, cannot use the client's private key. Script execution in the legitimate origin is out of scope for DPoP and is discussed as a limitation.
+
+Table~\ref{tab:props} states the properties evaluated and the attacker capability each addresses. Two trust boundaries carry most of the risk (Fig.~\ref{fig:arch}): TB1, where attacker-controlled headers enter request verification, and TB4, where every security decision depends on a shared store whose availability and durability the SDK does not control.
+
+\begin{table*}[t]
+\caption{Security properties evaluated and the attacker capability each addresses}\label{tab:props}
+\begin{tabular}{@{}lp{0.60\textwidth}p{0.30\textwidth}@{}}
+\toprule
+ID & Property & Attacker capability \\
+\midrule
+P1 & A request initiated after completed revocation is refused on every instance sharing the store & Copied access token \\
+P2 & Presentation of a rotated refresh token after the grace window revokes the whole family & Copied refresh token \\
+P3 & Revocation concurrent with issuance or rotation does not leave a valid credential outstanding & Request timing \\
+P4 & A DPoP-bound token is refused without a valid proof from the bound key; a proof is accepted once & Copied token or proof \\
+P5 & An unreachable store causes refusal rather than unchecked admission (default configuration) & Store fault \\
+P6 & Revocation state survives store restart & Store fault \\
+P7 & Authorization guards refuse when the subject, owner or tenant cannot be established or does not match & Valid identity, wrong object \\
+\botrule
+\end{tabular}
+\end{table*}
+
+%% ===================================================================
+\section{Design and implementation}\label{sec:design}
+
+\subsection{Architecture}
+The SDK consists of four packages: a dependency-free core (types, errors, token generation), a server package (session manager, token engines, guards, rate limiter, DPoP verifier, store implementations and framework adapters), a browser client (key handling, automatic refresh, cross-tab invalidation) and an optional WebAuthn verifier (Fig.~\ref{fig:arch}). All cryptography uses \texttt{node:crypto} on the server and WebCrypto in the browser. The SDK does not store user records or verify passwords.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-architecture.pdf}
+\caption{Components and trust boundaries. The host application verifies identity; the SDK manages the session thereafter. All session state crosses TB4 to the shared store}\label{fig:arch}
+\end{figure}
+
+\subsection{Token strategies}
+In the default strategy, access and refresh tokens are 256-bit values from the operating system's random source and are stored as SHA-256 hashes. Verification hashes the presented token and reads one record; absence covers ``never issued'', ``expired'' and ``revoked'' alike, and clients receive one uninformative error. Because revocation deletes the record, the read that authenticates a request also enforces revocation. One exception to hash-only storage exists: during the refresh grace window, a short-lived grace record holds the raw replacement refresh token so that a concurrent caller can be given the same replacement.
+
+In the optional PASETO strategy, access tokens carry issuer, audience, time claims, the session identifier and, when bound, a key thumbprint inside the signed payload. Verification selects a key by the footer's key identifier, checks the Ed25519 signature and claims, and then checks the token identifier against a deny-list in the store. A store error raises a distinct error so that the configured failure mode, not the verifier, decides the outcome.
+
+\subsection{Rotation and revocation ordering}
+Fig.~\ref{fig:refresh} summarises refresh handling. Three ordering decisions are security-relevant.
+
+First, the DPoP binding of a refresh token is checked by a non-destructive read \emph{before} the atomic consume. If the check followed the consume, an attacker holding the token but not the key could destroy the victim's session by presenting it.
+
+Second, the consume uses an atomic read-and-delete (Redis \texttt{GETDEL}), so exactly one concurrent caller rotates. The winner writes the replacement, then a grace mapping (default 30\,s), then a tombstone marking the old token consumed. A caller that finds the tombstone and a grace mapping adopts the same replacement; one that finds a tombstone after the grace window revokes the family and emits a reuse-detected audit event. A family's absolute lifetime is fixed at creation and is not extended by rotation.
+
+Third, revocation writes a session-revoked marker before it enumerates and deletes the family's records, and the creation, rotation and grace-adoption paths re-check the marker after issuing an access token. Either revocation observes the new token or the issuing path observes the marker.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-refresh-flow.pdf}
+\caption{Refresh handling. The binding check precedes the atomic consume, the winner publishes the grace mapping before the tombstone, and reuse after the grace window revokes the family}\label{fig:refresh}
+\end{figure}
+
+\subsection{Store failure posture}
+The store contract requires two atomic operations: read-and-delete for single-use credentials, and set-if-absent with expiry for DPoP proof identifiers and one-time tokens. The Redis implementation disables the client's offline queue so that commands fail immediately during an outage. Under the default \texttt{closed} failure mode an unreachable store produces HTTP 503. Under the \texttt{open} mode, a PASETO token is admitted on its signature alone and an audit event is emitted; revocation, DPoP replay protection and rate limiting are then not enforced. For opaque tokens the store holds the identity, so the open mode is rejected at configuration time. Table~\ref{tab:defaults} lists the defaults of the evaluated source.
+
+\begin{table}[t]
+\caption{Security-relevant defaults of the evaluated source}\label{tab:defaults}
+\footnotesize\begin{tabular}{@{}p{0.45\columnwidth}p{0.47\columnwidth}@{}}
+\toprule
+Setting & Default \\
+\midrule
+Token strategy & Opaque \\
+Access-token lifetime & 300\,s \\
+Refresh-family lifetime & 604{,}800\,s, not extended \\
+Refresh grace window & 30\,s \\
+Store failure mode & Closed (HTTP 503) \\
+DPoP proof maximum age & 60\,s \\
+Clock tolerance & 5\,s \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{DPoP, authorization and framework integration}
+The DPoP verifier checks the proof type, size, algorithm against the embedded key type, signature (with canonical base64url decoding), method, target URI, issue time within the acceptance window, the access-token hash and the key thumbprint, and then claims the proof identifier through set-if-absent namespaced by thumbprint. No server-nonce mechanism is implemented. Authorization guards (\texttt{requireRole}, \texttt{requireAllRoles}, \texttt{requireScope}, \texttt{requireOwner}, \texttt{requireTenant}, \texttt{requireFreshAuth}) run after verification and refuse when the subject, owner or tenant cannot be determined; they protect only the routes on which the application mounts them, and an ownership check is only as reliable as the owner value the application supplies. Middleware is typed against minimal request and response interfaces and adapted to Express, Fastify, Hono and Koa without a runtime framework dependency. The Hono adapter receives headers already normalised by the runtime and cannot detect a duplicated \texttt{Authorization} header on runtimes that keep only one value.
+
+%% ===================================================================
+\section{Evaluation methodology}\label{sec:method}
+
+\subsection{Source states and environment}
+All test and benchmark executions reported here were recorded on 21 October 2026 on one machine (Table~\ref{tab:env}). Three source states are distinguished (Table~\ref{tab:states}); results are attributed to the state that produced them and are not combined across states. The library source of S2 was subsequently committed without further change to the library code; a SHA-256 manifest of the evaluated source and of the raw logs was prepared and can be provided to the editor. Version-control identifiers are withheld from this review copy for anonymity.
+
+\begin{table}[t]
+\caption{Recorded evaluation environment}\label{tab:env}
+\footnotesize\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+CPU & Intel Core i5-4300U, 2 cores / 4 threads \\
+Memory & 16\,GB \\
+Operating system & Windows 10 Home (10.0.19045), Balanced power plan \\
+Runtime & Node.js 22.13.1, npm 11.0.0 \\
+Store & Redis 7.4.11 in Docker (WSL2), standalone \\
+Libraries & Express 5.2.1, ioredis 6.0.0, jose 5.10.0 \\
+Co-running load & Seven unrelated containers \\
+\botrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Source states of the evaluated code}\label{tab:states}
+\footnotesize\begin{tabular}{@{}p{0.10\columnwidth}p{0.82\columnwidth}@{}}
+\toprule
+State & Description \\
+\midrule
+S0 & Source of the publicly released version, clean tree, plus a demonstration application \\
+S1 & S0 plus the fix for finding F-01 (uncommitted at the time; benchmark state) \\
+S2 & S1 plus fixes for B-01 and B-12 (final test run) \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Automated and fault-injection tests}
+The suite was run with a dedicated Redis instance. It includes a store contract executed against both the in-memory and Redis stores, concurrency tests for rotation and revocation, PASETO tests against the specification's official vectors, authorization middleware tests, DPoP integration tests, and fuzz tests for parsers of attacker-controlled bytes. Seven fault-injection scenarios start disposable Redis containers with controlled persistence and exercise graceful restart, temporary outage, complete data loss and snapshot rollback for both token strategies. Two browser scripts drive Chromium, Firefox and WebKit through Playwright to test concurrent key creation and cross-tab invalidation with controlled network responses.
+
+\subsection{Probe-driven assessment}
+Each suspected weakness was reproduced by a probe script against the built packages before it was classified; only reproduced issues were recorded as confirmed. Fixed issues received regression tests that were observed to fail before the fix and pass after it. Suspicions that inspection refuted were recorded as false positives.
+
+\subsection{Equal-guarantee benchmark}
+Three configurations refuse a revoked credential on the next request and are compared: opaque tokens with one Redis \texttt{GET}; PASETO with one Redis \texttt{EXISTS} on the deny-list; and an EdDSA JWT verified with the \texttt{jose} library~\cite{jose} plus one Redis \texttt{EXISTS} through the same client and failure posture. Using Ed25519 for both signed formats avoids comparing different signature algorithms. A stateless JWT and an unauthenticated route are reported as references only, because they do not refuse revoked tokens. Before timing, every configuration in every trial was sent a valid, missing, tampered, revoked and wrong-audience token; a comparable configuration that failed any of these checks would have aborted the run. Verification cost was measured in-process (200 warm-up and 1,000 measured operations per trial); protected-request throughput was measured over loopback HTTP with a closed-loop generator at concurrency 1 and 16 (2\,s warm-up, 5\,s measurement). Three trials were run in shuffled order, with Redis persistence disabled. CPU and memory utilisation were not recorded, and DPoP was not benchmarked. This benchmark is exploratory.
+
+\subsection{Use of generative AI in research and manuscript preparation}\label{sec:ai}
+A generative AI coding assistant (Anthropic Claude) was used at several stages of this work. \ACR The uses were: (i) repository analysis, in which the assistant read implementation code, tests and documentation and reported on the behaviour of the session manager, token engines, store and DPoP verifier; (ii) code and documentation review, in which it proposed suspected weaknesses, wrote the reproduction probes and regression tests for confirmed findings, and implemented the fixes for F-01, B-01 and B-12; (iii) experiment tooling, in which it wrote the benchmark harness, ran the test suites, fault-injection scenarios, browser regressions and benchmark on the authors' machine, and generated Figs.~\ref{fig:latency} and~\ref{fig:http} from the recorded data; (iv) literature discovery and organisation, in which it located candidate sources and checked bibliographic details against publisher and registry records; and (v) manuscript structuring and drafting, including drafts of all sections and tables and language editing. \AIR{State which of these steps the authors performed, supervised or repeated themselves; which results the authors verified independently (for example, re-running a probe or a test command); which interpretations in Sections~\ref{sec:results}--\ref{sec:conclusion} the authors wrote or revised; and confirm that all authors reviewed the final text and accept responsibility for it.} The assistant is not an author.
+
+%% ===================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Automated evidence}
+At S0 the suite passed 2,150 tests with none skipped; at S2 it passed 2,152, the difference corresponding to one new regression test in each of the server and WebAuthn packages. Build and type checking passed in both states. Continuous integration (Linux, Node.js 20 and 22) completed successfully on S0 before the fixes were made; S1 and S2 were tested only on the machine in Table~\ref{tab:env}. All six browser runs (Chromium 156, Firefox 157, WebKit 27.2) passed at S0 and were not repeated, because the fixes did not change client code.
+
+\subsection{Revocation under store failure (RQ1)}\label{sec:res-store}
+All seven fault-injection scenarios executed and passed at S0; Table~\ref{tab:store} reports the observed outcomes. \ACR For the opaque strategy every scenario either preserved revocation state or refused all tokens, so P5 and P6 held in the conditions tested. For the PASETO strategy, P5 held only in the default closed mode, and P6 held after a graceful restart but not after data loss or rollback: tokens revoked before the fault were accepted again until their expiry. The difference follows from where each strategy keeps the evidence of revocation. An opaque token's validity is the presence of a record, so losing records can only remove validity; a signed token's validity is its signature, so losing deny-list entries can only restore validity.
+
+\begin{table*}[t]
+\caption{Observed revocation outcomes under store failure (S0, Docker-managed Redis 7)}\label{tab:store}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.35\textwidth}p{0.35\textwidth}@{}}
+\toprule
+Scenario & Opaque strategy & PASETO with deny-list \\
+\midrule
+Graceful restart (RDB snapshot) & Sessions and revocation state preserved & Sessions and deny-list preserved \\
+Temporary outage, closed mode & Requests refused (503); recovery when store returns & Requests refused (503); recovery when store returns \\
+Complete data loss & All tokens unknown; users re-authenticate & Active tokens verify; previously revoked tokens verify again until expiry \\
+Snapshot rollback & Tokens issued after the snapshot refused & Tokens revoked after the snapshot verify again \\
+Outage, open mode & Rejected at configuration time & Signature-only admission; revocation not enforced \\
+\botrule
+\end{tabular}
+\footnotetext{Abrupt process termination, append-only-file durability and replica failover were not tested~\cite{redispersistence}.}
+\end{table*}
+
+\subsection{Attacks on rotation, revocation, binding and authorization (RQ2)}\label{sec:res-assess}
+The suite contains passing regression tests for P1--P4 and P7 at S0 and S2. They cover concurrent refresh with a single winner, reuse after the grace window revoking the family, revocation concurrent with issuance for both strategies, a thief without the bound key being unable to revoke a rotated family, refusal of DPoP requests that lack a proof, use a different key, replay a proof, or mismatch method, target URI or token hash, and authorization middleware decisions for roles, scopes, ownership, tenant and authentication freshness. A scripted HTTP rehearsal at S1 recorded the expected status for each of ten requests: a copied bearer token was accepted before logout and refused after it on a second instance; a bound token was refused without a proof, with another key's proof and with a replayed proof, and accepted with a valid proof; and a request for another user's resource was refused with 403.
+
+The assessment confirmed eight findings in a first pass and two in a second (Table~\ref{tab:findings}). Three were fixed with regression tests; seven remain open. None of the three fixes is contained in the publicly released version.
+
+\begin{table*}[t]
+\caption{Confirmed findings of the probe-driven assessment}\label{tab:findings}
+\begin{tabular}{@{}lp{0.56\textwidth}p{0.16\textwidth}p{0.11\textwidth}@{}}
+\toprule
+ID & Finding & Severity & Status \\
+\midrule
+F-01 & PASETO: a revoked session's token keeps verifying when clock tolerance exceeds 60\,s, because the session index expires first & High impact, low likelihood & Fixed (S1) \\
+F-02 & Per-address rate limit honours forwarded addresses when the framework trusts proxies & Medium & Open \\
+F-03 & Logout racing rotation leaves a tombstone; a stale tab raises a false reuse alarm & Low--Medium & Open \\
+F-04 & One DPoP key yields several thumbprints through non-canonical encoding & Low & Open \\
+F-05 & Continuous-integration guard cannot detect a skipped persistence suite & Low & Open \\
+F-06 & Example application inherits a dependency advisory & Informational & Open \\
+F-07 & Client rejects same-origin paths containing ``//'' & Low & Open \\
+F-08 & Persistence tests can fail on container-name reuse & Low & Open \\
+B-01 & WebAuthn sign-in could return a user taken from the challenge or unsigned user handle when an integration omits the credential owner & Medium--High & Fixed (S2) \\
+B-12 & Demonstration logout passed a refresh token where a session identifier was expected & Medium (demo only) & Fixed (S2) \\
+\botrule
+\end{tabular}
+\end{table*}
+
+For F-01, a probe through the public interface against real Redis, with access lifetime and clock tolerance both set to 70\,s, observed the token accepted after revocation while a control session was refused; after the fix the same probe reported the token as revoked. The default tolerance (5\,s) and the opaque strategy were unaffected. Concerns not demonstrated as defects include the absence of DPoP server nonces and a documented trade-off in which a holder of an unbound, just-rotated refresh token can obtain a fresh access token inside the grace window without an alarm.
+
+\ACR Read against Table~\ref{tab:props}, these results support P1, P2 and P4 in the tested configurations. P3 is supported by the regression tests but was weakened by F-03, which produces a false reuse alarm rather than an outstanding credential. P7 is supported for the guard logic itself; whether a deployment is protected depends on where guards are mounted. F-01 shows that P1 could fail for the PASETO strategy when a non-default parameter interacts with an expiry chosen elsewhere in the code, and B-01 shows that an authentication result can be correct cryptographically yet attribute the session to the wrong user when an integration omits data that the verifier treated as optional.
+
+\subsection{Cost of revocation enforcement (RQ3)}\label{sec:res-perf}
+All 15 preflights passed; the stateless JWT reference accepted the revoked token, as expected. Table~\ref{tab:verify} and Fig.~\ref{fig:latency} report verification cost; Table~\ref{tab:http} and Fig.~\ref{fig:http} report protected-request throughput. Values are the median across three trials of each trial's statistic, with the range across trials.
+
+\begin{table}[t]
+\caption{Verification cost at concurrency 1 (ms, S1)}\label{tab:verify}
+\footnotesize\setlength\tabcolsep{4pt}\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & p50 (range) & p95 \\
+\midrule
+Redis \texttt{EXISTS} & 1.337 (1.088--1.459) & 3.688 \\
+Redis \texttt{GET} & 1.357 (1.245--1.538) & 8.083 \\
+Opaque + store & 1.588 (1.200--1.743) & 7.679 \\
+PASETO + deny-list & 2.051 (2.043--2.217) & 5.938 \\
+JWT + deny-list & 2.163 (2.094--2.350) & 3.934 \\
+\midrule
+PASETO, sig.\ only$^{a}$ & 0.323 (0.241--0.491) & 0.801 \\
+JWT, sig.\ only$^{a}$ & 0.320 (0.301--0.513) & 0.603 \\
+\botrule
+\end{tabular}
+\footnotetext[a]{No revocation check; reference only.}
+\end{table}
+
+\begin{table}[t]
+\caption{Protected-request throughput (successful requests/s, S1)}\label{tab:http}
+\footnotesize\begin{tabular}{@{}lll@{}}
+\toprule
+Configuration & 1 client & 16 clients \\
+\midrule
+Opaque & 287 (165--302) & 951 (933--978) \\
+PASETO + deny-list & 245 (226--275) & 564 (420--567) \\
+JWT + deny-list & 251 (213--261) & 801 (577--804) \\
+\midrule
+JWT stateless$^{a}$ & 488 (462--559) & 963 (518--1059) \\
+No authentication$^{a}$ & 1136 (1043--1141) & 1310 (1222--1361) \\
+\botrule
+\end{tabular}
+\footnotetext[a]{Not an equivalent revocation guarantee; reference only.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-verify-latency.pdf}
+\caption{Per-trial p50 verification latency (points, 1,000 samples per trial) and median of three trials (bars)}\label{fig:latency}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-http-throughput.pdf}
+\caption{Per-trial throughput (points, 5\,s each) and medians (bars). Starred configurations do not provide an equivalent revocation guarantee}\label{fig:http}
+\end{figure}
+
+No non-200 response occurred under load. At one client the ranges of the three comparable configurations overlap. The coefficient of variation of throughput across trials reached 29.8\% among comparable cells. In all three HTTP trials the shuffled order ran PASETO fourth and JWT with a deny-list fifth, so their comparison is confounded with run position.
+
+\ACR Within these limits the data support one observation: in this environment each revocation-checking verifier took between about 0.2 and 0.8\,ms longer than the corresponding bare store round trip, so the round trip, not the token format, accounted for most of the verification time. The data do not establish an ordering between the PASETO and JWT configurations, do not establish that any configuration is faster in other environments, and do not measure the cost of DPoP.
+
+%% ===================================================================
+\section{Discussion}\label{sec:discussion}
+
+\ACR \emph{Where revocation evidence lives.} The two strategies differ less in cost than in failure semantics (Sections~\ref{sec:res-store} and~\ref{sec:res-perf}). Once a signed token is checked against a deny-list, the verifier pays a store round trip comparable to an opaque lookup, but it retains an asymmetry: losing state can only revoke opaque tokens and can only un-revoke signed ones. Operators who choose a signed format for performance or for verification without the store should therefore treat deny-list durability as a security requirement rather than an availability one. The same asymmetry appears in documented designs elsewhere, such as the statement in Auth.js that a JWT session cannot be expired early without a blocklist~\cite{authjs} and the note in Better Auth that a cached session cookie may outlive revocation~\cite{betterauth}.
+
+\ACR \emph{Ordering defects and test suites.} The suite exercised the documented properties, yet F-01, F-03 and B-01 were found only by probes that combined a non-default parameter, a paused store or an omitted integration field with an attack. F-01 arose because two expiries that must agree were chosen in different places; an earlier fix had aligned one of them. This is consistent with the observation in formal analyses that vulnerabilities often arise from the interaction of individually correct steps~\cite{fett2016,fett2019}. A practical implication is that tests for revocation should vary configuration parameters across their permitted range and inject pauses between store operations, rather than assert behaviour at defaults only.
+
+\ACR \emph{What reuse detection and DPoP demonstrate.} Reuse detection converted the replay of a rotated refresh token into revocation of the whole family, as RFC 9700 requires~\cite{rfc9700}, and the grace window prevented legitimate concurrent tabs from triggering it. The cost is a 30\,s window in which a thief holding an unbound refresh token can obtain a fresh access token without an alarm. DPoP closed that window for bound tokens and refused copied tokens and replayed proofs. These tests do not show protection against script executing in the legitimate origin, which can ask the browser to sign, and the absence of server nonces leaves pre-computed proofs usable within the acceptance window.
+
+\ACR \emph{What authorization testing shows.} The guards refused when an owner or tenant could not be established, which addresses the failure mode in which a missing value silently passes a comparison. They cannot prevent broken object-level authorization on routes where they are not mounted or where the application supplies an incorrect owner, and B-01 illustrates the related risk that an optional field omitted by an integration changes which user a correct cryptographic verification is attributed to.
+
+\ACR \emph{Relation to prior work.} Empirical studies have documented weak revocation and session management in deployed systems~\cite{ghasemisharif2018,sivakorn2016}. The present results complement them from the implementer's side: even with server-side state, revocation can fail through ordering, parameter interaction and store durability. \AIR{Authors to confirm, revise or replace each paragraph in this section.}
+
+%% ===================================================================
+\section{Threats to validity and limitations}\label{sec:threats}
+
+\emph{Internal validity.} Load generator, server and store shared two physical cores with unrelated containers. Three trials give a median and a range but no meaningful confidence interval, and configuration order was not balanced. CPU and memory utilisation were not recorded.
+
+\emph{Construct validity.} Loopback HTTP measures server cost plus the Node.js HTTP client, without network latency. Persistence was disabled during the benchmark. The JWT baseline is one specified configuration; caching, introspection or another library would change the figures. DPoP overhead was not measured. Several authorization and DPoP results come from the project's own test suite rather than from an independent experiment.
+
+\emph{External validity.} Results come from one Windows machine and Node.js 22. Continuous integration covered Linux with Node.js 20 and 22 for S0 only. Browser results use automation builds and controlled network responses, not physical devices. Framework-adapter tests use real HTTP for some frameworks and in-process request injection for others. No user study or production deployment was performed.
+
+\emph{Assessment validity.} The assessment was performed with AI assistance (Section~\ref{sec:ai}) and is not an independent professional audit; coverage was selective. Passing tests and clean probes do not demonstrate the absence of vulnerabilities. Seven confirmed findings remain open.
+
+\emph{Design limitations.} Create, rotate and revoke are multi-step store workflows, not single transactions; a failed rotation can consume the old refresh token. Logout of all sessions operates on a snapshot of the user's session index. Cross-tab invalidation notices are best-effort and unauthenticated. DPoP with a non-extractable key prevents key export but not use of the key by script in the legitimate origin.
+
+%% ===================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+\ACR This paper evaluated revocation in a session-management SDK under replay, concurrency and store failure. Revocation held in the tested configurations for the opaque strategy, including after store data loss, but signed tokens checked against a deny-list regained validity when deny-list state was lost or rolled back. A probe-driven assessment found ten defects that a passing suite of more than two thousand tests had not exposed; three were fixed, and seven remain open. In one exploratory benchmark, the store round trip dominated the cost of revocation-enforcing verification. Future work includes repeated measurements on Linux with a local store and balanced configuration order, durability tests with append-only persistence, abrupt termination and replica failover, measurement of DPoP overhead, resolution of the open findings, and an independent security review. \AIR{Authors to confirm or revise the conclusion and the future-work list.}
+
+\section*{Data and code availability}
+An anonymised evidence bundle containing the benchmark harness, recorded benchmark results, probe scripts, the assessment report and raw test logs is provided as Online Resource~1, with identifying names and paths redacted. \ACR The complete source code of the evaluated SDK is withheld during review to preserve anonymity and will be made available with a persistent identifier upon acceptance; SHA-256 checksums of the evaluated source are held by the authors and can be provided to the editor.
+
+\bibliography{references}
+
+\end{document}

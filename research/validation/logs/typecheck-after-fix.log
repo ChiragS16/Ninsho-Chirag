@@ -1,0 +1,28 @@
+
+> ninsho@0.1.1 typecheck
+> npm run typecheck --workspaces --if-present && tsc --noEmit -p manualtest/tsconfig.json && tsc --noEmit -p benchmarks/tsconfig.json
+
+
+> @ninshorg/client@0.1.1 typecheck
+> tsc --noEmit
+
+
+> @ninshorg/core@0.1.1 typecheck
+> tsc --noEmit
+
+
+> @ninshorg/server@0.1.1 typecheck
+> tsc --noEmit
+
+
+> @ninshorg/webauthn@0.1.1 typecheck
+> tsc --noEmit
+
+
+> @ninshorg/example-express-api@0.1.1 typecheck
+> tsc --noEmit
+
+
+> @ninshorg/playground@0.1.1 typecheck
+> tsc --noEmit
+
